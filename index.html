@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>პადელ მატჩი — სტატისტიკა (დემო)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0E1525; --card:#172238; --line:#24324D; --text:#F3F5F9; --muted:#A9B4C8; --a:#F5A524; --b:#4CC3F7; --btn:#2F6FD6; --link:#8FB8FF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Noto Sans Georgian', system-ui, sans-serif; }
+  main { max-width: 430px; margin: 0 auto; padding: 18px 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { margin: 0; font-size: 24px; } h2 { margin: 0; font-size: 18px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .court { position: relative; border-radius: 16px; overflow: hidden; background: #1D4F91; border: 1px solid var(--line); }
+  .court i { position: absolute; background: rgba(255,255,255,.65); }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--text); display: grid; place-items: center; cursor: pointer; }
+  .dur { position: absolute; right: 10px; bottom: 10px; font-size: 12px; background: rgba(14,21,37,.85); padding: 3px 8px; border-radius: 6px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; }
+  .chip { flex: none; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 13px; }
+  .clips { display: flex; gap: 10px; overflow-x: auto; }
+  .clip { flex: none; width: 150px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .clip .court { height: 96px; border-radius: 12px; }
+  .stat { display: flex; flex-direction: column; gap: 6px; }
+  .stat .va { font-weight: 700; color: var(--a); min-width: 64px; } .stat .vb { font-weight: 700; color: var(--b); min-width: 64px; text-align: right; }
+  .stat .lab { font-size: 13px; color: var(--muted); text-align: center; }
+  .bar { display: flex; gap: 3px; height: 6px; } .bar span:first-child { background: var(--a); border-radius: 3px 0 0 3px; } .bar span:last-child { background: var(--b); border-radius: 0 3px 3px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .tile b { display: block; font-size: 22px; }
+  img.heat { width: 100%; border-radius: 10px; display: block; }
+  .player { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none; }
+  .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--bg); flex: none; }
+  .btn { min-height: 48px; border-radius: 12px; border: 0; background: var(--btn); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn.ghost { background: transparent; border: 1px solid var(--btn); color: var(--text); }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+  .seg button { min-height: 44px; border-radius: 10px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  a { color: var(--link); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; font-size: 14px; }
+  .demo { font-size: 12px; text-align: center; color: var(--muted); border: 1px dashed #3A4C70; border-radius: 10px; padding: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ===== MATCH PAGE ===== -->
+<main id="match">
+  <div class="demo">დემო გვერდი: რიცხვები ტესტ-მატჩიდანაა, სახელები გამოგონილი</div>
+  <div>
+    <div class="muted">[კლუბის სახელი] · კორტი 2 · [თარიღი], 20:00</div>
+    <h1>მატჩის შედეგი</h1>
+  </div>
+
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div class="row"><div><div style="font-size:12px;font-weight:600;color:var(--a)">გუნდი A · გამარჯვებული</div><div style="font-size:17px;font-weight:600">გიორგი / ლევანი</div></div><div style="font-size:34px;font-weight:700;color:var(--a)">6</div></div>
+    <div style="height:1px;background:var(--line)"></div>
+    <div class="row"><div><div style="font-size:12px;font-weight:600;color:var(--b)">გუნდი B</div><div style="font-size:17px;font-weight:600">ნიკა / დათო</div></div><div style="font-size:34px;font-weight:700;color:var(--muted)">1</div></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="court" style="height:200px">
+      <i style="left:40px;right:40px;top:18px;bottom:18px;background:none;border:2px solid rgba(255,255,255,.75)"></i>
+      <i style="left:30px;right:30px;top:99px;height:3px;background:#fff"></i>
+      <i style="left:40px;right:40px;top:50px;height:2px"></i><i style="left:40px;right:40px;top:148px;height:2px"></i>
+      <i style="left:50%;width:2px;top:50px;height:100px"></i>
+      <button class="play" aria-label="ვიდეოს ჩართვა"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0E1525"/></svg></button>
+      <span class="dur">20:04</span>
+    </div>
+    <div style="font-size:15px;font-weight:600">მთელი მატჩი · 40 ქულა, თითოეული ცალკე თავად</div>
+    <div class="chips"><button class="chip">ქულა 1 · 0:12</button><button class="chip">ქულა 2 · 0:41</button><button class="chip">ქულა 3 · 1:05</button><button class="chip" style="color:var(--link)">ყველა ქულა</button></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2>საუკეთესო მომენტები</h2>
+    <div class="clips">
+      <div class="clip"><div class="court"><i style="left:14px;right:14px;top:46px;height:2px;background:#fff"></i><span class="dur" style="right:6px;bottom:6px">0:50</span></div>ყველაზე გრძელი რალი</div>
+      <div class="clip"><div class="court"><i style="left:14px;right:14px;top:46px;height:2px;background:#fff"></i><span class="dur" style="right:6px;bottom:6px">0:30</span></div>შენახული მომენტი (2× დაჭერა)</div>
+      <div class="clip"><div class="court"><i style="left:14px;right:14px;top:46px;height:2px;background:#fff"></i><span class="dur" style="right:6px;bottom:6px">0:18</span></div>ოქროს ქულა</div>
+    </div>
+  </div>
+
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+    <div class="row"><h2>გუნდების სტატისტიკა</h2><div style="font-size:12px;display:flex;gap:10px"><span style="color:var(--a)">● A</span><span style="color:var(--b)">● B</span></div></div>
+    <div id="teamstats" style="display:flex;flex-direction:column;gap:14px"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="tile"><b>40</b><span class="muted">ქულა მატჩში</span></div>
+    <div class="tile"><b>9.9 წთ</b><span class="muted">სუფთა თამაშის დრო</span></div>
+    <div class="tile"><b>16 წმ</b><span class="muted">საშუალო ქულა</span></div>
+    <div class="tile"><b>50 წმ</b><span class="muted">ყველაზე გრძელი რალი</span></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2>სად იდგნენ გუნდები</h2>
+    <div class="muted">ზემოთ ბადეა, ქვემოთ უკანა მინა. რაც უფრო ღიაა, მით მეტ დროს იდგნენ იქ.</div>
+    <div class="grid2">
+      <div><img class="heat" src="img/heat_teamA.png" alt="გუნდი A-ს სითბური რუკა"><div style="font-size:13px;font-weight:600;color:var(--a);margin-top:6px">გუნდი A</div></div>
+      <div><img class="heat" src="img/heat_teamB.png" alt="გუნდი B-ს სითბური რუკა"><div style="font-size:13px;font-weight:600;color:var(--b);margin-top:6px">გუნდი B</div></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2>მოთამაშეები</h2>
+    <div id="plist" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+
+  <div class="grid2"><button class="btn">ვიდეოს გადმოწერა</button><button class="btn ghost">გაზიარება</button></div>
+  <div class="muted" style="font-size:12px;line-height:1.5">ამ გვერდს ხედავს მხოლოდ ბმულის მქონე. ვიდეო წაიშლება 30 დღეში — შეინახე, თუ გინდა. ანგარიში: ღილაკით. პოზიცია და გარბენი: კამერით (≈ მიახლოებითი).</div>
+</main>
+
+<!-- ===== PLAYER PAGE ===== -->
+<main id="playerpage" hidden>
+  <a class="back" href="#"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>მატჩის გვერდი</a>
+  <h1>პერსონალური სტატისტიკა</h1>
+  <div class="seg" id="seg"></div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div class="av" id="pav" style="width:64px;height:64px;font-size:26px"></div>
+    <div><h2 id="pname" style="font-size:22px"></h2><div id="pteam" style="font-size:13px;font-weight:600"></div><div class="muted" id="pside"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="tile"><b id="pdist"></b><span class="muted">გარბენი ქულების დროს</span></div>
+    <div class="tile"><b id="pnet"></b><span class="muted">დრო ბადესთან</span></div>
+    <div class="tile"><b id="pavg"></b><span class="muted">საშუალოდ ბადიდან</span></div>
+    <div class="tile"><b id="pspeed"></b><span class="muted">მაქსიმალური სიჩქარე</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h2>სად იდგა მატჩის განმავლობაში</h2>
+    <div class="muted">ზემოთ ბადეა, ქვემოთ უკანა მინა.</div>
+    <img class="heat" id="pheat" alt="">
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <h2>პარტნიორთან შედარება</h2>
+    <div class="row muted" style="font-size:12px"><span id="vsme"></span><span id="vshim"></span></div>
+    <div id="vs" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2>შენი მომენტები</h2>
+    <button class="player" style="font:inherit;text-align:left"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#8FB8FF"/></svg><span><b style="font-size:14px;display:block">ყველაზე გრძელი რალი</b><span class="muted" style="font-size:12px">50 წმ</span></span></button>
+    <button class="player" style="font:inherit;text-align:left"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#8FB8FF"/></svg><span><b style="font-size:14px;display:block">შენახული მომენტი</b><span class="muted" style="font-size:12px">30 წმ · ორჯერ დაჭერით</span></span></button>
+  </div>
+  <div style="border:1px dashed #3A4C70;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+    <h2>შენი პროგრესი</h2>
+    <div class="muted" style="font-size:14px;line-height:1.5">დარეგისტრირდი და ყოველი მატჩის შემდეგ ნახავ, როგორ იცვლება შენი თამაში: დრო ბადესთან, გარბენი, მოგებული ქულები.</div>
+    <button class="btn">რეგისტრაცია</button>
+  </div>
+  <div class="muted" style="font-size:12px;line-height:1.5">≈ ნიშნავს მიახლოებითს: ერთი კამერით გაზომილი. მოთამაშეს სისტემა ტანსაცმლის ფერით ცნობს.</div>
+</main>
+
+<script>
+const A = '#F5A524', B = '#4CC3F7';
+const team = [
+  ['მოგებული ქულები', '24', '16', 24, 16], ['მოგებული საკუთარ მიწოდებაზე', '52%', '29%', 52, 29], ['ოქროს ქულები', '2', '0', 2, 0],
+  ['ზედიზედ მოგებული ქულები', '6', '5', 6, 5], ['ბადესთან გატარებული დრო', '43%', '33%', 43, 33],
+  ['გარბენი ქულების დროს', '≈1.34 კმ', '≈1.28 კმ', 1.34, 1.28], ['წყვილის საშუალო დაშორება', '4.3 მ', '4.5 მ', 4.3, 4.5]];
+document.getElementById('teamstats').innerHTML = team.map(([l, a, b, x, y]) => {
+  const pa = Math.round(x / (x + y || 1) * 100);
+  return `<div class="stat"><div class="row" style="align-items:baseline"><span class="va">${a}</span><span class="lab">${l}</span><span class="vb">${b}</span></div>
+          <div class="bar"><span style="flex:${pa}"></span><span style="flex:${100 - pa}"></span></div></div>`;
+}).join('');
+const P = [
+  { name: 'გიორგი', team: 'გუნდი A', c: A, side: 'მარცხენა', pct: 95, dist: 692, net: 38, avg: '6.0 მ', speed: '≈21 კმ/სთ', heat: 'img/heat_A1.png', partner: 1 },
+  { name: 'ლევანი', team: 'გუნდი A', c: A, side: 'მარჯვენა', pct: 97, dist: 615, net: 50, avg: '5.6 მ', speed: '≈22 კმ/სთ', heat: 'img/heat_A2.png', partner: 0 },
+  { name: 'ნიკა', team: 'გუნდი B', c: B, side: 'მარცხენა', pct: 92, dist: 665, net: 34, avg: '5.9 მ', speed: '≈22 კმ/სთ', heat: 'img/heat_B1.png', partner: 3 },
+  { name: 'დათო', team: 'გუნდი B', c: B, side: 'მარჯვენა', pct: 89, dist: 569, net: 31, avg: '6.2 მ', speed: '≈18 კმ/სთ', heat: 'img/heat_B2.png', partner: 2 }];
+document.getElementById('plist').innerHTML = P.map((p, i) => `<a class="player" href="#p${i}"><span class="av" style="background:${p.c}">${p.name[0]}</span>
+  <span style="flex:1"><b style="display:block;font-size:15px">${p.name}</b><span class="muted" style="font-size:12px">${p.team} · ${p.side} მხარე</span></span>
+  <span style="font-size:13px">სტატისტიკა</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB8FF" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>`).join('');
+function showPlayer(i) {
+  const p = P[i], q = P[p.partner], $ = (id) => document.getElementById(id);
+  $('seg').innerHTML = P.map((x, j) => `<button aria-pressed="${j === i}" onclick="location.hash='p${j}'" style="${j === i ? `background:${x.c};color:#0E1525` : ''}">${x.name}</button>`).join('');
+  $('pav').textContent = p.name[0]; $('pav').style.background = p.c;
+  $('pname').textContent = p.name; $('pteam').textContent = p.team; $('pteam').style.color = p.c;
+  $('pside').textContent = `თამაშობს ${p.side} მხარეს (${p.pct}% დროს)`;
+  $('pdist').textContent = `≈${p.dist} მ`; $('pnet').textContent = `${p.net}%`; $('pavg').textContent = p.avg; $('pspeed').textContent = p.speed;
+  $('pheat').src = p.heat; $('pheat').alt = `${p.name}-ის სითბური რუკა`;
+  $('vsme').textContent = p.name; $('vshim').textContent = q.name;
+  $('vs').innerHTML = [['გარბენი', `≈${p.dist} მ`, `≈${q.dist} მ`], ['დრო ბადესთან', `${p.net}%`, `${q.net}%`], ['საშუალოდ ბადიდან', p.avg, q.avg]]
+    .map(([l, a, b]) => `<div class="row" style="align-items:baseline;padding-top:10px;border-top:1px solid var(--line)"><b>${a}</b><span class="lab muted">${l}</span><b style="color:var(--muted)">${b}</b></div>`).join('');
+}
+function route() {
+  const m = location.hash.match(/^#p([0-3])$/);
+  document.getElementById('match').hidden = !!m; document.getElementById('playerpage').hidden = !m;
+  if (m) showPlayer(+m[1]); window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>
