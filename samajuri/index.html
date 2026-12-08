@@ -103,6 +103,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 14px 0}
 .ctrl button{border:1px solid var(--line2);background:var(--s2);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600}
 .ctrl button.on{background:var(--g);color:var(--g-ink);border-color:transparent}
+.remote{margin:14px 16px 0;padding:10px 12px;border-radius:14px;border:1px dashed var(--line2);font-size:13px;color:var(--mute);text-align:center}
+.remote.ok{border-style:solid;border-color:rgba(200,245,58,.5);color:var(--text)}
+.remote.no{border-style:solid;border-color:rgba(255,122,107,.5);color:var(--text)}
 
 /* ── ტელეფონი ── */
 .phone{width:300px;max-width:100%;margin:0 auto;border-radius:48px;padding:11px;background:#0B0E12;
@@ -193,6 +196,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
           <button id="mode">ოქროს ქულა</button>
           <button id="reset">თავიდან</button>
         </div>
+        <p class="remote" id="remote">გაქვს Bluetooth ბეჭედი ან ღილაკი? შეაერთე ტელეფონთან და დააჭირე: აქ გამოჩნდება, მუშაობს თუ არა.</p>
       </div>
     </section>
 
@@ -393,7 +397,15 @@ $('#auto').addEventListener('click', e => {
   if (S.done) { S = fresh(); hist.length = 0; render(); }
   autoT = 0; (ready || Promise.resolve()).then(step);
 });
-document.addEventListener('keydown', e => { if (e.key === '1') press(0); else if (e.key === '2') press(1); else if (e.key === 'Backspace') undo(); });
+// Bluetooth დისტანციური (ბეჭედი, „page turner", კლავიატურა): ჩვეულებრივ ისრებს ან PageUp/PageDown-ს აგზავნიან
+const KEYMAP = { '1': 0, ArrowUp: 0, PageUp: 0, ArrowLeft: 0, '2': 1, ArrowDown: 1, PageDown: 1, ArrowRight: 1, Backspace: 'u', Delete: 'u', Escape: 'u' };
+document.addEventListener('keydown', e => {
+  const k = KEYMAP[e.key], r = $('#remote');
+  if (k === undefined) { r.className = 'remote no'; r.textContent = `მოვიდა ღილაკი „${e.key}", მაგრამ ის ჯერ არაფერზე არ არის მიბმული. მომწერე მისი სახელი და დავამატებ.`; return; }
+  e.preventDefault(); stopAuto();
+  r.className = 'remote ok'; r.textContent = `მუშაობს! მოვიდა „${e.key}" → ${k === 'u' ? 'გაუქმება' : NAME[k]}`;
+  if (k === 'u') undo(); else { const b = document.querySelector('.key.k' + k); b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 140); press(k); }
+});
 window.__engine = { point: t => point(t), get S() { return S; }, reset: () => { S = fresh(); hist.length = 0; }, setGolden: v => { golden = v; } };
 render();
 </script>
