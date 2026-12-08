@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080B10">
+<title>სამაჯური: დიზაინი და ზომა · კორტი</title>
+<meta name="description" content="ანგარიშის სამაჯური: როგორ გამოიყურება, რა ზომისაა, რა არის შიგნით და რა ღირს.">
+<style>
+@font-face{font-family:FiraGO;font-weight:400;font-display:swap;src:url(../fonts/FiraGO-Regular.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:600;font-display:swap;src:url(../fonts/FiraGO-SemiBold.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:700;font-display:swap;src:url(../fonts/FiraGO-Bold.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:800;font-display:swap;src:url(../fonts/FiraGO-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/BarlowCondensed-SemiBold.ttf) format("truetype")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../fonts/BarlowCondensed-Bold.ttf) format("truetype")}
+:root{
+  --bg:#080B10; --s1:#10151C; --s2:#171E27; --s3:#212A35; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#F3F5F8; --mute:#97A3B2; --faint:#5E6A79; --g:#C8F53A; --g-ink:#0C1200; --b:#5B93FF;
+  --font:FiraGO,"Noto Sans Georgian","Segoe UI",system-ui,sans-serif; --num:Barlow,FiraGO,"Segoe UI",sans-serif;
+  /* სამაჯურის ფერები (იცვლება ღილაკებით) */
+  --c-hi:#4A5462; --c-mid:#262D36; --c-lo:#12161B; --c-face:#0F1318; --c-strap:#1C2229; --c-strap2:#141920; --c-text:#6B7785;
+}
+body.white{--c-hi:#FFFFFF; --c-mid:#E3E7ED; --c-lo:#B9C0CA; --c-face:#EEF1F5; --c-strap:#E6EAF0; --c-strap2:#C9D0D9; --c-text:#8A95A3}
+body.club{--c-hi:#4A5462; --c-mid:#262D36; --c-lo:#12161B; --c-face:#0F1318; --c-strap:#B4DE2C; --c-strap2:#86A81A; --c-text:#6B7785}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:var(--g);text-decoration:none;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 48px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--mute)}
+.logo{width:30px;height:30px;border-radius:10px;background:var(--g);color:var(--g-ink);display:grid;place-items:center;font-weight:800;font-size:17px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:800;margin:18px 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:640px}
+h2{font-size:clamp(22px,4vw,28px);font-weight:800;margin:0 0 6px}
+.sub{color:var(--mute);font-size:15px;margin-bottom:16px;max-width:680px}
+section{margin-top:40px}
+
+/* ── სტუდია ── */
+.studio{position:relative;margin-top:22px;border-radius:28px;border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(70% 60% at 50% 38%,#1C2430 0%,#0D1117 60%,#080B10 100%)}
+.studio::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35));pointer-events:none}
+.views{display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;padding:20px 10px 6px}
+@media (min-width:760px){.views{grid-template-columns:1.1fr 1fr;padding:34px 30px 10px}}
+.top-v{width:min(100%,300px);height:auto}
+@media (min-width:760px){.top-v{width:340px}}
+.views>div{width:100%;display:flex;flex-direction:column;align-items:center}
+.side-v{width:100%;max-width:450px;height:auto}
+.vlabel{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-align:center;margin-top:-4px}
+.swatch{display:flex;justify-content:center;gap:10px;padding:12px 0 22px;position:relative;z-index:1}
+.swatch button{display:flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--line2);background:rgba(16,21,28,.8);border-radius:999px;padding:6px 12px 6px 7px;font-size:13px;font-weight:600}
+@media (max-width:420px){.swatch{gap:6px}.swatch button{font-size:12px;padding:6px 10px 6px 6px}}
+.swatch button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.swatch button.on{border-color:var(--g);color:var(--g)}
+.callouts{display:grid;gap:8px;grid-template-columns:repeat(2,1fr);padding:0 14px 18px;position:relative;z-index:1}
+@media (min-width:760px){.callouts{grid-template-columns:repeat(4,1fr);padding:0 30px 26px}}
+.co{background:rgba(16,21,28,.75);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.co b{display:block;color:var(--text);font-size:14px;margin-bottom:1px}
+.key-press{cursor:pointer}
+.key-press:active{transform:translateY(.5px)}
+
+/* ── ციფრები ── */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media (min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.tile b{display:block;font-family:var(--num);font-weight:700;font-size:30px;line-height:1.1}
+.tile b small{font-size:17px;color:var(--mute);font-weight:600}
+.tile span{font-size:13px;color:var(--mute)}
+
+/* ── რეალური ზომა ── */
+.real{background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.real svg{display:block}
+.note{font-size:13px;color:var(--faint);text-align:center;margin-top:10px;padding:0 10px}
+
+/* ── შიგნით ── */
+.inside{display:grid;gap:16px;align-items:center}
+@media (min-width:860px){.inside{grid-template-columns:1.2fr 1fr}}
+.iso{background:radial-gradient(70% 70% at 50% 45%,#18202A,#0C1016);border:1px solid var(--line);border-radius:28px;padding:10px}
+.iso svg{width:100%;height:auto;display:block}
+.parts{display:grid;gap:8px}
+.part{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.part .n{width:34px;height:34px;border-radius:10px;background:var(--s3);display:grid;place-items:center;font-family:var(--num);font-weight:700;color:var(--g)}
+.part b{font-size:15px;display:block}
+.part span{font-size:13px;color:var(--mute)}
+.part em{font-style:normal;font-family:var(--num);font-weight:700;color:var(--mute);font-size:15px;white-space:nowrap}
+
+/* ── გამოყენება ── */
+.use{display:grid;gap:10px}
+@media (min-width:760px){.use{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:16px}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--s3);display:grid;place-items:center;margin-bottom:10px}
+.card .ic svg{width:22px;height:22px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.card p{font-size:14px;color:var(--mute)}
+
+/* ── ფასი, ვერსიები ── */
+.two{display:grid;gap:12px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.tbl{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:6px 16px}
+.tr{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tr:last-child{border-bottom:0}
+.tr span:last-child{font-family:var(--num);font-weight:700;white-space:nowrap}
+.tr.tot{font-weight:700}
+.tr.tot span:last-child{color:var(--g);font-size:19px}
+.ver h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.ver .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:10px;background:var(--s3);color:var(--mute)}
+.ver .tag.g{background:rgba(200,245,58,.14);color:var(--g)}
+.ver ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.ver li{margin:3px 0}
+.foot{margin-top:30px;font-size:13px;color:var(--faint)}
+.back{display:inline-flex;margin-top:14px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="logo">კ</span>კორტი</div>
+  <h1>სამაჯური: დიზაინი და ზომა</h1>
+  <p class="lead">სპორტული საათის ზომისაა, ოღონდ ეკრანის ნაცვლად ორი დიდი ღილაკი აქვს: მწვანე და ლურჯი. ქვემოთ ნახავ, როგორ გამოიყურება, რა ზომისაა, რა არის შიგნით და რა ღირს.</p>
+
+  <!-- სტუდია: ზემოდან და გვერდიდან -->
+  <div class="studio">
+    <div class="views">
+      <div>
+        <svg class="top-v" viewBox="-34 -72 68 144" role="img" aria-label="სამაჯური ზემოდან">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c-hi)"/><stop offset=".45" style="stop-color:var(--c-mid)"/><stop offset="1" style="stop-color:var(--c-lo)"/></linearGradient>
+            <linearGradient id="strap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--c-strap2)"/><stop offset=".5" style="stop-color:var(--c-strap)"/><stop offset="1" style="stop-color:var(--c-strap2)"/></linearGradient>
+            <linearGradient id="fadeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/></linearGradient>
+            <linearGradient id="fadeB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/></linearGradient>
+            <mask id="mT"><rect x="-12" y="-72" width="24" height="52" fill="url(#fadeT)"/></mask>
+            <mask id="mB"><rect x="-12" y="20" width="24" height="52" fill="url(#fadeB)"/></mask>
+            <radialGradient id="bg1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EEFFA8"/><stop offset=".45" stop-color="#C8F53A"/><stop offset="1" stop-color="#86A817"/></radialGradient>
+            <radialGradient id="bb1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B7CFFF"/><stop offset=".45" stop-color="#5B93FF"/><stop offset="1" stop-color="#2A56B5"/></radialGradient>
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E99A6"/><stop offset=".5" stop-color="#D9DFE6"/><stop offset="1" stop-color="#6C7682"/></linearGradient>
+            <filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2.2" stdDeviation="2.4" flood-color="#000" flood-opacity=".55"/></filter>
+            <filter id="glow" x="-100%" y="-300%" width="300%" height="700%"><feGaussianBlur stdDeviation=".9"/></filter>
+          </defs>
+          <!-- ქამარი -->
+          <g mask="url(#mT)"><rect x="-11" y="-72" width="22" height="54" rx="3" fill="url(#strap)"/></g>
+          <g mask="url(#mB)"><rect x="-11" y="18" width="22" height="54" rx="3" fill="url(#strap)"/>
+            <g fill="#06080B" opacity=".85"><circle cx="0" cy="34" r="1.1"/><circle cx="0" cy="40" r="1.1"/><circle cx="0" cy="46" r="1.1"/><circle cx="0" cy="52" r="1.1"/><circle cx="0" cy="58" r="1.1"/></g></g>
+          <!-- კორპუსი -->
+          <g filter="url(#sh)">
+            <rect x="-13" y="-27" width="26" height="54" rx="4" fill="url(#body)"/>
+            <rect x="-19" y="-23" width="38" height="46" rx="9" fill="url(#body)"/>
+            <rect x="-19" y="-23" width="38" height="46" rx="9" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".35"/>
+          </g>
+          <rect x="-16.8" y="-20.8" width="33.6" height="41.6" rx="7" style="fill:var(--c-face)"/>
+          <rect x="-16.8" y="-20.8" width="33.6" height="41.6" rx="7" fill="none" stroke="rgba(0,0,0,.5)" stroke-width=".5"/>
+          <!-- გვერდითი ღილაკი (გაუქმება) და USB-C -->
+          <rect x="18.4" y="-7" width="2.6" height="9" rx="1.2" fill="url(#metal)"/>
+          <rect x="-19.7" y="6" width="1.1" height="6.5" rx=".5" fill="#05070A"/>
+          <!-- ნათურა -->
+          <rect id="ledGlow" x="-6" y="-15.6" width="12" height="2.6" rx="1.3" fill="#C8F53A" opacity="0" filter="url(#glow)"/>
+          <rect id="led" x="-5" y="-15.1" width="10" height="1.6" rx=".8" fill="#2B333D"/>
+          <text x="0" y="-8.4" text-anchor="middle" font-size="3" font-weight="700" style="fill:var(--c-text)" font-family="FiraGO,sans-serif">კორტი</text>
+          <!-- ღილაკები -->
+          <g class="key-press" data-c="#C8F53A">
+            <circle cx="-8.5" cy="5.5" r="7.6" fill="#07090C"/><circle cx="-8.5" cy="5.5" r="7.6" fill="none" stroke="rgba(255,255,255,.1)" stroke-width=".3"/>
+            <circle cx="-8.5" cy="5.5" r="6.5" fill="url(#bg1)"/><text x="-8.5" y="7.4" text-anchor="middle" font-size="5.4" font-weight="700" fill="#1A2400" font-family="Barlow,sans-serif">1</text>
+          </g>
+          <g class="key-press" data-c="#5B93FF">
+            <circle cx="8.5" cy="5.5" r="7.6" fill="#07090C"/><circle cx="8.5" cy="5.5" r="7.6" fill="none" stroke="rgba(255,255,255,.1)" stroke-width=".3"/>
+            <circle cx="8.5" cy="5.5" r="6.5" fill="url(#bb1)"/><text x="8.5" y="7.4" text-anchor="middle" font-size="5.4" font-weight="700" fill="#fff" font-family="Barlow,sans-serif">2</text>
+          </g>
+          <!-- ზომის ხაზები -->
+          <g stroke="rgba(255,255,255,.45)" stroke-width=".3" fill="none">
+            <path d="M24 -23H29M24 23H29M27 -23V23"/><path d="M-19 -31V-35M19 -31V-35M-19 -33H19"/>
+          </g>
+          <g fill="#C9D1DB" font-size="3.2" font-family="Barlow,sans-serif" font-weight="700">
+            <text x="29.4" y="1.2" transform="rotate(90 29.4 0)" text-anchor="middle">46 მმ</text>
+            <rect x="-6" y="-37.6" width="12" height="4" rx="1" fill="#0D1117"/><text x="0" y="-34.6" text-anchor="middle">38 მმ</text>
+          </g>
+        </svg>
+        <div class="vlabel">ზემოდან · დააჭირე ღილაკებს</div>
+      </div>
+      <div>
+        <svg class="side-v" viewBox="-45 -12 90 37" role="img" aria-label="სამაჯური გვერდიდან">
+          <defs>
+            <linearGradient id="sbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c-hi)"/><stop offset=".5" style="stop-color:var(--c-mid)"/><stop offset="1" style="stop-color:var(--c-lo)"/></linearGradient>
+            <linearGradient id="sstrap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c-strap)"/><stop offset="1" style="stop-color:var(--c-strap2)"/></linearGradient>
+            <filter id="sh2" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000" flood-opacity=".55"/></filter>
+          </defs>
+          <!-- ქამარი, მოხრილი მაჯაზე -->
+          <path d="M-23 4.5 C-32 5 -38 10 -42 22 L-39.6 22.8 C-36 12 -31 7.6 -23 7.3 Z" fill="url(#sstrap)"/>
+          <path d="M23 4.5 C32 5 38 10 42 22 L39.6 22.8 C36 12 31 7.6 23 7.3 Z" fill="url(#sstrap)"/>
+          <g filter="url(#sh2)">
+            <rect x="-24" y="-7" width="48" height="14" rx="5.5" fill="url(#sbody)"/>
+            <rect x="-24" y="-7" width="48" height="14" rx="5.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width=".3"/>
+          </g>
+          <!-- ღილაკი ზემოთ (რგოლში ჩაღრმავებული) -->
+          <rect x="-1.6" y="-8.1" width="15.2" height="1.4" rx=".7" fill="#07090C"/>
+          <rect x="-0.6" y="-8.6" width="13.2" height="1.6" rx=".8" fill="#C8F53A"/>
+          <!-- გვერდითი ღილაკი -->
+          <rect x="-6" y="-2.6" width="9" height="2.8" rx="1.3" fill="#C3CAD3"/>
+          <!-- ზომის ხაზი -->
+          <g stroke="rgba(255,255,255,.45)" stroke-width=".3" fill="none"><path d="M26 -7H31M26 7H31M29 -7V7"/></g>
+          <text x="32" y="1.2" fill="#C9D1DB" font-size="3.2" font-family="Barlow,sans-serif" font-weight="700">14 მმ</text>
+        </svg>
+        <div class="vlabel">გვერდიდან</div>
+      </div>
+    </div>
+    <div class="swatch" role="group" aria-label="ფერი">
+      <button class="on" data-skin=""><i style="background:linear-gradient(135deg,#4A5462,#12161B)"></i>გრაფიტი</button>
+      <button data-skin="white"><i style="background:linear-gradient(135deg,#fff,#B9C0CA)"></i>თეთრი</button>
+      <button data-skin="club"><i style="background:linear-gradient(135deg,#C8F53A,#86A81A)"></i>კლუბის ფერი</button>
+    </div>
+    <div class="callouts">
+      <div class="co"><b>2 დიდი ღილაკი</b>14 მმ, რგოლში ჩაღრმავებული: შემთხვევით არ დაეჭირება</div>
+      <div class="co"><b>გვერდით: გაუქმება</b>1 წამით დაჭერა, როგორც საათის ღილაკი</div>
+      <div class="co"><b>ნათურა და ვიბრაცია</b>ჩაიწერა თუ არა, ხელზე იგრძნობ</div>
+      <div class="co"><b>USB-C მეორე მხარეს</b>დამუხტვა ჩვეულებრივი კაბელით</div>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><b>46 × 38<small> მმ</small></b><span>სპორტული საათის ზომა</span></div>
+    <div class="tile"><b>14<small> მმ</small></b><span>სისქე (პირველი ნიმუში)</span></div>
+    <div class="tile"><b>≈30<small> გ</small></b><span>ქამრიანად, საათზე მსუბუქი</span></div>
+    <div class="tile"><b>1–2<small> კვირა</small></b><span>ერთ დამუხტვაზე (გასაზომია)</span></div>
+  </div>
+
+  <section>
+    <h2>რეალური ზომა</h2>
+    <p class="sub" id="realSub">ტელეფონზე დაახლოებით ნამდვილი ზომით ჩანს. გვერდით მოხაზულია ბანკის ბარათი (85.6 × 54 მმ).</p>
+    <div class="real" id="real"></div>
+    <p class="note" id="realNote"></p>
+  </section>
+
+  <section>
+    <h2>რა არის შიგნით</h2>
+    <p class="sub">ექვსი ნაწილი, ყველა ჩვეულებრივი და იაფი. კორპუსს შენი მეგობრის 3D პრინტერზე დავბეჭდავთ.</p>
+    <div class="inside">
+      <div class="iso" id="iso"></div>
+      <div class="parts">
+        <div class="part"><span class="n">1</span><div><b>სილიკონის ღილაკები</b><span>ოფლი შიგნით ვერ აღწევს</span></div><em>14 მმ</em></div>
+        <div class="part"><span class="n">2</span><div><b>ზედა კორპუსი</b><span>PETG პლასტმასი, 3D პრინტერზე</span></div><em>38×46</em></div>
+        <div class="part"><span class="n">3</span><div><b>ღილაკების დაფა</b><span>2 ღილაკი, ნათურა, გვერდითი ღილაკი</span></div><em>1.6 მმ</em></div>
+        <div class="part"><span class="n">4</span><div><b>ESP32-C3 დაფა და ვიბრაცია</b><span>ტვინი და რადიო; დამტენიც მასზეა</span></div><em>21×17.5</em></div>
+        <div class="part"><span class="n">5</span><div><b>ელემენტი 300 mAh</b><span>ბრტყელი ლითიუმის, ტელეფონისნაირი</span></div><em>35×25×4</em></div>
+        <div class="part"><span class="n">6</span><div><b>ქვედა კორპუსი და ქამარი</b><span>სტანდარტული 22 მმ საათის ქამარი</span></div><em>22 მმ</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>როგორ იყენებენ</h2>
+    <div class="use">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V2h6v4M9 18v4h6v-4"/></svg></div><h3>იკეთებს ერთი</h3><p>იმ ხელზე, რომლითაც რაკეტს არ იჭერს. ოთხივეს არ სჭირდება.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3>აჭერს მეორე ხელით</h3><p>ქულის მერე, ადგილზე დაბრუნებისას: 1 = მწვანეები, 2 = ლურჯები.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6M8 6v12M12 4v16M16 6v12M20 9v6"/></svg></div><h3>ხელზე გრძნობს</h3><p>ერთი მოკლე ვიბრაცია: ჩაიწერა. ორმაგი: ვერ ჩაიწერა, ისევ დააჭირე.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></div><h3>შეცდა? გვერდით</h3><p>გვერდითი ღილაკი 1 წამით: ბოლო ქულა გაუქმდება.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ფასი და ვერსიები</h2>
+    <p class="sub">ნაწილების ფასი მიახლოებითია (AliExpress), ერთ სამაჯურზე. კორტზე დამატებით ერთი ESP32 მიმღები დგას. ასეთი უკვე გაქვს.</p>
+    <div class="two">
+      <div class="tbl">
+        <div class="tr"><span>ESP32-C3 დაფა (დამტენით)</span><span>≈ 14 ₾</span></div>
+        <div class="tr"><span>ელემენტი 300 mAh</span><span>≈ 7 ₾</span></div>
+        <div class="tr"><span>ქამარი 22 მმ</span><span>≈ 4 ₾</span></div>
+        <div class="tr"><span>ღილაკები, ვიბრაცია, ნათურა, პლასტმასი</span><span>≈ 4 ₾</span></div>
+        <div class="tr tot"><span>სულ ერთ სამაჯურზე</span><span>≈ 25–30 ₾</span></div>
+      </div>
+      <div class="two" style="grid-template-columns:1fr">
+        <div class="card ver"><span class="tag g">პირველი ნიმუში</span><h3>46 × 38 × 14 მმ</h3><ul><li>მზა დაფებით, ხელით აწყობილი</li><li>კორპუსი 3D პრინტერზე</li><li>მიზანი: კორტზე გამოცდა, მოეწონებათ თუ არა</li></ul></div>
+        <div class="card ver"><span class="tag">მეორე ვერსია</span><h3>≈ 40 × 34 × 10 მმ</h3><ul><li>ჩვენი დაფა: ყველაფერი ერთ ფირფიტაზე</li><li>უფრო თხელი და მსუბუქი</li><li>დამტენი სადგამი კლუბის მიმღებზე</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <a class="back" href="../">← დაბრუნება: სცადე ანგარიში სამაჯურით</a>
+  <p class="foot">ეს დიზაინის მაკეტია. ზომები ნამდვილი ნაწილებიდან არის გამოთვლილი, მაგრამ საბოლოო ზომას, წონას და ელემენტის ხანგრძლივობას პირველი ნიმუში დაადასტურებს.</p>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+// ფერის შეცვლა
+document.querySelectorAll('.swatch button').forEach(b => b.addEventListener('click', () => {
+  document.body.className = b.dataset.skin;
+  document.querySelectorAll('.swatch button').forEach(x => x.classList.toggle('on', x === b));
+  drawReal();
+}));
+// ღილაკზე დაჭერა: ნათურა ინთება
+document.querySelectorAll('.key-press').forEach(g => g.addEventListener('click', () => {
+  const c = g.dataset.c, led = $('#led'), gl = $('#ledGlow');
+  led.setAttribute('fill', c); gl.setAttribute('fill', c); gl.setAttribute('opacity', '1');
+  if (navigator.vibrate) navigator.vibrate(25);
+  clearTimeout(g._t); g._t = setTimeout(() => { led.setAttribute('fill', '#2B333D'); gl.setAttribute('opacity', '0'); }, 450);
+}));
+
+// ── რეალური ზომა: iPhone-ზე 1 მმ ≈ 5.5 პიქსელი; კომპიუტერზე CSS-ის მილიმეტრი ──
+function pxPerMm() {
+  const phone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 460;
+  return phone ? 5.5 : 3.78;
+}
+function drawReal() {
+  const k = pxPerMm(), phone = k > 4;
+  const W = 60, H = 92;                                   // მმ: ბარათი 54 × 85.6 ვერტიკალურად + ზღვარი
+  const cs = getComputedStyle(document.body), v = n => cs.getPropertyValue(n).trim();
+  $('#real').innerHTML = `<svg width="${W * k}" height="${H * k}" viewBox="${-W / 2} ${-H / 2} ${W} ${H}" aria-label="რეალური ზომა ბანკის ბარათთან">
+    <rect x="-27" y="-42.8" width="54" height="85.6" rx="3.2" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.35)" stroke-width=".3" stroke-dasharray="1.2 1"/>
+    <text x="0" y="-38.6" text-anchor="middle" font-size="2.6" fill="#5E6A79" font-family="FiraGO,sans-serif">ბანკის ბარათი</text>
+    <rect x="-11" y="-46" width="22" height="92" rx="3" fill="${v('--c-strap')}" opacity=".55"/>
+    <rect x="-13" y="-27" width="26" height="54" rx="4" fill="${v('--c-mid')}"/>
+    <rect x="-19" y="-23" width="38" height="46" rx="9" fill="${v('--c-mid')}" stroke="rgba(255,255,255,.2)" stroke-width=".3"/>
+    <rect x="-16.8" y="-20.8" width="33.6" height="41.6" rx="7" fill="${v('--c-face')}"/>
+    <rect x="-5" y="-15.1" width="10" height="1.6" rx=".8" fill="#2B333D"/>
+    <circle cx="-8.5" cy="5.5" r="7.6" fill="#07090C"/><circle cx="-8.5" cy="5.5" r="6.5" fill="#C8F53A"/>
+    <circle cx="8.5" cy="5.5" r="7.6" fill="#07090C"/><circle cx="8.5" cy="5.5" r="6.5" fill="#5B93FF"/>
+    <rect x="18.4" y="-7" width="2.6" height="9" rx="1.2" fill="#B9C2CC"/>
+    <g fill="#C9D1DB" font-size="2.8" font-family="Barlow,sans-serif" font-weight="700" text-anchor="middle">
+      <text x="-8.5" y="6.5" fill="#1A2400">1</text><text x="8.5" y="6.5" fill="#fff">2</text></g>
+  </svg>`;
+  $('#realNote').textContent = phone ? 'iPhone-ზე ზომა დაახლოებით ნამდვილია (±5%). დაადე ტელეფონი მაჯაზე და წარმოიდგინე.'
+    : 'კომპიუტერზე ზომა დაახლოებითია, ეკრანზეა დამოკიდებული. ზუსტად რომ ნახო, ტელეფონზე გახსენი.';
+}
+drawReal();
+
+// ── შიგნით: იზომეტრიული დაშლილი ხედი (ზომები მილიმეტრებში) ──
+(function iso() {
+  const C = Math.cos(Math.PI / 6), Sn = Math.sin(Math.PI / 6);
+  const P = (x, y, z) => [(x - y) * C, (x + y) * Sn - z];
+  const rr = (w, d, r, n = 6) => {                       // მომრგვალებული მართკუთხედის კონტური
+    const pts = [], cs = [[w / 2 - r, d / 2 - r, 0], [-w / 2 + r, d / 2 - r, 1], [-w / 2 + r, -d / 2 + r, 2], [w / 2 - r, -d / 2 + r, 3]];
+    for (const [cx, cy, q] of cs) for (let i = 0; i <= n; i++) { const a = (q + i / n) * Math.PI / 2; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    return pts;
+  };
+  const f = p => p.map(v => v.toFixed(2)).join(',');
+  function slab(w, d, h, z, r, top, side, ox = 0, oy = 0) {
+    const pts = rr(w, d, Math.max(.2, r)).map(([x, y]) => [x + ox, y + oy]);
+    let s = '';
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const nx = (b[1] - a[1]), ny = -(b[0] - a[0]);       // გარე ნორმალი (საათის ისრის საწინააღმდეგოდ)
+      if (nx + ny <= 0) continue;                          // მხოლოდ მაყურებლისკენ მიმართული კედლები
+      const q = [P(a[0], a[1], z + h), P(b[0], b[1], z + h), P(b[0], b[1], z), P(a[0], a[1], z)];
+      s += `<polygon points="${q.map(f).join(' ')}" fill="${side}"/>`;
+    }
+    s += `<polygon points="${pts.map(([x, y]) => f(P(x, y, z + h))).join(' ')}" fill="${top}" stroke="rgba(255,255,255,.18)" stroke-width=".25"/>`;
+    return s;
+  }
+  const disc = (cx, cy, z, r, h, top, side) => slab(2 * r, 2 * r, h, z, r, top, side, cx, cy);
+  // ფენები ქვემოდან ზემოთ: [ფენის SVG, ეტიკეტის წერტილი (x, y, z), ნომერი]
+  const L = [
+    [slab(38, 46, 6, 0, 9, '#262D36', '#151A20'), [19, -23, 6], 6],
+    [slab(25, 35, 4, 17, 1.5, '#AEB7C2', '#7D8793'), [12.5, -17.5, 21], 5],
+    [slab(17.5, 21, 1, 34, .8, '#1F3A2A', '#122217', 0, -7) + slab(12, 12, 2.4, 35, .5, '#C9D0D8', '#8E98A4', 1.5, -7)
+      + disc(0, 11, 34, 5, 2.7, '#B9C2CC', '#7A8490'), [8.75, -17.5, 35], 4],
+    [slab(32, 38, 1.6, 51, 6, '#183A28', '#0F2418'), [16, -19, 52.6], 3],
+    [slab(38, 46, 4, 65, 9, '#2E3640', '#1A2027'), [19, -23, 69], 2],
+    [disc(-8.5, 5.5, 81, 6.5, 2.2, '#C8F53A', '#86A817') + disc(8.5, 5.5, 81, 6.5, 2.2, '#5B93FF', '#2A56B5'), [8.5, -1, 83.2], 1],
+  ];
+  const colX = (19 + 23) * C + 7;                       // ეტიკეტების სვეტი ყველაზე განიერი ფენის მარჯვნივ
+  let g = L.map(l => l[0]).join('');
+  for (const [, [x, y, z], n] of L) {
+    const [a, b] = P(x, y, z);
+    g += `<path d="M${f([a, b])} L${f([colX, b])}" stroke="rgba(255,255,255,.35)" stroke-width=".25"/>
+      <circle cx="${(colX + 3).toFixed(2)}" cy="${b.toFixed(2)}" r="2.8" fill="#212A35" stroke="rgba(200,245,58,.4)" stroke-width=".25"/>
+      <text x="${(colX + 3).toFixed(2)}" y="${(b + 1.05).toFixed(2)}" text-anchor="middle" font-size="3.1" font-weight="700" fill="#C8F53A" font-family="Barlow,sans-serif">${n}</text>`;
+  }
+  const minX = -(19 + 23) * C - 3, maxX = colX + 7, minY = -(19 + 23) * Sn - 84.5 - 3, maxY = (19 + 23) * Sn + 3;
+  $('#iso').innerHTML = `<svg viewBox="${minX.toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX).toFixed(1)} ${(maxY - minY).toFixed(1)}" role="img" aria-label="სამაჯური დაშლილად: 6 ნაწილი">${g}</svg>`;
+})();
+</script>
+</body>
+</html>
