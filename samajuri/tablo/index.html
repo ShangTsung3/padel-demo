@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080B10">
+<title>LED ტაბლო · კორტი</title>
+<meta name="description" content="ფერადი LED ტაბლო პადელის კორტზე: ქართული ტექსტი, სახელები, ოქროს ქულა, რეკლამა. სამაჯურით იმართება.">
+<style>
+@font-face{font-family:FiraGO;font-weight:400;font-display:block;src:url(../fonts/FiraGO-Regular.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:600;font-display:block;src:url(../fonts/FiraGO-SemiBold.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:700;font-display:block;src:url(../fonts/FiraGO-Bold.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:800;font-display:block;src:url(../fonts/FiraGO-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:block;src:url(../fonts/BarlowCondensed-SemiBold.ttf) format("truetype")}
+@font-face{font-family:Barlow;font-weight:700;font-display:block;src:url(../fonts/BarlowCondensed-Bold.ttf) format("truetype")}
+:root{
+  --bg:#080B10; --s1:#10151C; --s2:#171E27; --s3:#212A35; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#F3F5F8; --mute:#97A3B2; --faint:#5E6A79; --g:#C8F53A; --g-ink:#0C1200; --b:#5B93FF;
+  --font:FiraGO,"Noto Sans Georgian","Segoe UI",system-ui,sans-serif; --num:Barlow,FiraGO,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:var(--g);text-decoration:none;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 48px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--mute)}
+.logo{width:30px;height:30px;border-radius:10px;background:var(--g);color:var(--g-ink);display:grid;place-items:center;font-weight:800;font-size:17px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:800;margin:18px 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:660px}
+h2{font-size:clamp(22px,4vw,28px);font-weight:800;margin:0 0 12px}
+section{margin-top:38px}
+
+/* ── სცენა: ღობე კორტზე, ღამის შუქი ── */
+.scene{position:relative;margin-top:22px;border-radius:28px;overflow:hidden;border:1px solid var(--line);padding:clamp(34px,6vw,64px) clamp(12px,4vw,60px) clamp(70px,9vw,110px);
+  background:
+    radial-gradient(40% 30% at 15% 0%,rgba(255,255,240,.18),transparent 70%),
+    radial-gradient(40% 30% at 85% 0%,rgba(255,255,240,.16),transparent 70%),
+    linear-gradient(180deg,#111925 0%,#0B1119 60%,#0A0F16 100%)}
+.scene::before{content:"";position:absolute;inset:0 0 18% 0;opacity:.9;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(190,205,225,.07) 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,rgba(190,205,225,.07) 0 1px,transparent 1px 15px)}
+.scene::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:18%;transform:perspective(260px) rotateX(40deg);transform-origin:bottom;
+  background:linear-gradient(180deg,#1E56C4,#153F92);border-top:2px solid rgba(255,255,255,.6)}
+.post{position:absolute;top:0;bottom:16%;width:10px;background:linear-gradient(90deg,#20262E,#3A434E,#1B2027);z-index:0}
+.post.l{left:calc(50% - 41%)} .post.r{right:calc(50% - 41%)}
+@media (max-width:640px){.post{display:none}}
+.board{position:relative;z-index:1;margin:0 auto;max-width:880px;border-radius:10px;padding:clamp(6px,1.2vw,12px);
+  background:linear-gradient(160deg,#2B323B,#14181D);box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.65)}
+.clamp{position:absolute;top:-14px;width:26px;height:18px;border-radius:4px;background:linear-gradient(180deg,#59636F,#2A3038);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.clamp.l{left:14%} .clamp.r{right:14%}
+.screen{position:relative;aspect-ratio:2/1;background:#050607;border-radius:3px;overflow:hidden}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+#glow{filter:blur(var(--blur,5px));opacity:.65;mix-blend-mode:screen}
+.size{position:absolute;z-index:1;left:50%;transform:translateX(-50%);bottom:clamp(20px,3vw,34px);font-size:12px;font-weight:600;color:rgba(255,255,255,.75);
+  background:rgba(8,11,16,.6);border-radius:999px;padding:3px 10px;white-space:nowrap}
+
+/* ── მართვა ── */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+.modes button{border:1px solid var(--line2);background:var(--s2);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.modes button.on{background:var(--g);color:var(--g-ink);border-color:transparent}
+.live{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.band{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:26px;background:linear-gradient(160deg,#3A434F,#151A20);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px rgba(0,0,0,.5)}
+.key{border:0;border-radius:50%;display:grid;place-items:center;font-family:var(--num);font-weight:700;transition:transform .08s}
+.key.k0,.key.k1{width:56px;height:56px;font-size:24px}
+.key.k0{color:var(--g-ink);background:radial-gradient(circle at 35% 30%,#E9FF9A,#C8F53A 45%,#93B81F);box-shadow:0 4px 0 #5E7710}
+.key.k1{color:#fff;background:radial-gradient(circle at 35% 30%,#A9C6FF,#5B93FF 45%,#2F5FC4);box-shadow:0 4px 0 #1F3F86}
+.key.u{width:36px;height:36px;font-size:17px;color:#D5DCE4;background:radial-gradient(circle at 35% 30%,#5A6573,#323A45 60%,#232931);box-shadow:0 3px 0 #14181D}
+.key:active,.key.down{transform:translateY(3px)}
+.small-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.small-btns button{border:1px solid var(--line2);background:var(--s2);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}
+.small-btns button.on{background:var(--g);color:var(--g-ink);border-color:transparent}
+.hint{text-align:center;color:var(--faint);font-size:13px;margin-top:10px}
+
+/* ── ციფრები, ნაწილები ── */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.tile b{display:block;font-family:var(--num);font-weight:700;font-size:30px;line-height:1.1}
+.tile b small{font-size:17px;color:var(--mute);font-weight:600}
+.tile span{font-size:13px;color:var(--mute)}
+.two{display:grid;gap:12px;margin-top:12px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.tbl{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:6px 16px}
+.tr{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tr:last-child{border-bottom:0}
+.tr span:last-child{font-family:var(--num);font-weight:700;white-space:nowrap}
+.tr.tot{font-weight:700} .tr.tot span:last-child{color:var(--g);font-size:19px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:16px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.card li{margin:4px 0}
+.card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font-size:15px}
+.foot{margin-top:18px;font-size:13px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="logo">კ</span>კორტი</div>
+  <h1>ფერადი LED ტაბლო</h1>
+  <p class="lead">ოთხი LED პანელი ერთ ჩარჩოში, კორტის ღობეზე ბადესთან. ქართულად წერს სახელებს, ანგარიშს, „ოქროს ქულას" და კლუბის რეკლამას. სამაჯურით იმართება და საიტზეა მიბმული.</p>
+
+  <div class="scene">
+    <i class="post l"></i><i class="post r"></i>
+    <div class="board">
+      <i class="clamp l"></i><i class="clamp r"></i>
+      <div class="screen"><canvas id="led" aria-label="LED ტაბლოს ეკრანი" role="img"></canvas><canvas id="glow" aria-hidden="true"></canvas></div>
+    </div>
+    <span class="size">64 × 32 სმ · 128 × 64 LED წერტილი</span>
+  </div>
+
+  <div class="modes" role="group" aria-label="ეკრანი">
+    <button data-m="live" class="on">ცოცხალი ანგარიში</button>
+    <button data-m="gold">ოქროს ქულა</button>
+    <button data-m="game">გეიმი</button>
+    <button data-m="match">მატჩის ბოლო</button>
+    <button data-m="club">შესვენებისას</button>
+    <button data-m="ad">რეკლამა</button>
+  </div>
+  <div class="live" id="liveCtl">
+    <div class="band" aria-label="სამაჯური">
+      <button class="key k0" data-t="0" aria-label="ქულა მწვანეებს">1</button>
+      <button class="key u" id="undo" aria-label="გაუქმება">↶</button>
+      <button class="key k1" data-t="1" aria-label="ქულა ლურჯებს">2</button>
+    </div>
+    <div class="small-btns">
+      <button id="auto">▶ ავტომატური დემო</button>
+      <button id="snd" class="on">ხმა ჩართულია</button>
+      <button id="reset">თავიდან</button>
+    </div>
+  </div>
+  <p class="hint" id="hint">დააჭირე სამაჯურის ღილაკებს: ტაბლო მაშინვე შეიცვლება.</p>
+
+  <section>
+    <h2>ზომა და ფასი</h2>
+    <div class="tiles">
+      <div class="tile"><b>64 × 32<small> სმ</small></b><span>4 პანელი, თითო 32 × 16 სმ</span></div>
+      <div class="tile"><b>≈12<small> სმ</small></b><span>ქულის ციფრები, მთელი კორტიდან ჩანს</span></div>
+      <div class="tile"><b>15–30<small> W</small></b><span>დენი, ჩვეულებრივი როზეტიდან</span></div>
+      <div class="tile"><b>≈200–250<small> ₾</small></b><span>ნაწილები, ჩარჩოიანად</span></div>
+    </div>
+    <div class="two">
+      <div class="tbl">
+        <div class="tr"><span>4 LED პანელი P5, გარე, წყალგაუმტარი</span><span>≈ 90–110 ₾</span></div>
+        <div class="tr"><span>კვების ბლოკი 5 V 20 A</span><span>≈ 35–45 ₾</span></div>
+        <div class="tr"><span>ESP32 (Wi-Fi, საიტთან კავშირი)</span><span>უკვე გაქვს</span></div>
+        <div class="tr"><span>ჩარჩო, გამჭვირვალე წინა მხარე, სადენები</span><span>≈ 50–80 ₾</span></div>
+        <div class="tr tot"><span>სულ ერთ კორტზე</span><span>≈ 200–250 ₾</span></div>
+      </div>
+      <div class="card">
+        <h3>რას აკეთებს</h3>
+        <ul>
+          <li>ანგარიში, სეტები, ვინ აწვდის, ოქროს ქულა, თაი-ბრეიკი</li>
+          <li>მოთამაშეების სახელები საიტიდან (QR-ით შესვლისას)</li>
+          <li>„მხარეები გაცვალეთ", გეიმი, სეტი, მატჩის გამარჯვებული</li>
+          <li>შესვენებისას: საათი, კლუბის ლოგო, თავისუფალი კორტები, რეკლამა</li>
+          <li>ფასები AliExpress-ის მიხედვითაა, მიახლოებით; მიწოდება ცალკეა</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="links"><a href="../">← ანგარიში სამაჯურით</a><a href="../dizaini/">სამაჯურის დიზაინი →</a></div>
+  <p class="foot">ეს სიმულაციაა: წერტილების რაოდენობა და განლაგება ნამდვილი პანელისაა, ცოცხლად უფრო კაშკაშა იქნება. სახელები და რეკლამა მოგონილია.</p>
+</div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const W = 128, H = 64;
+const COL = { g: '#C8F53A', b: '#5B93FF', w: '#F2F5F8', dim: '#8C97A5', gold: '#FFD23F', red: '#FF5A3D', srv: '#F4EC52' };
+const NAMES = [['გიორგი', 'სანდრო'], ['ნიკა', 'ნინო']];
+const TEAM = ['მწვანეები', 'ლურჯები'];
+
+// ── LED ეკრანი: 128 × 64 „ჩარჩო" იხატება პატარა ტილოზე, მერე თითო პიქსელი = ერთი LED წერტილი ──
+// ჩარჩო: თითო LED-ის ფერი (RGB). ტექსტი სუფთად იხატება: წერტილი ან ანთია, ან ჩამქრალი, ბუნდოვანი კიდეების გარეშე.
+const FB = new Uint8ClampedArray(W * H * 3);
+const sc = document.createElement('canvas'); sc.width = W * 2; sc.height = H;      // სამუშაო ტილო ტექსტისთვის
+const T = sc.getContext('2d', { willReadFrequently: true });
+const led = $('#led'), glow = $('#glow'), L = led.getContext('2d'), G = glow.getContext('2d');
+let base = null, pitch = 4;
+function sizeLed() {
+  const r = led.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 3);
+  led.width = glow.width = Math.round(r.width * dpr); led.height = glow.height = Math.round(r.height * dpr);
+  pitch = led.width / W;
+  document.querySelector('.screen').style.setProperty('--blur', Math.max(2, r.width / W * 1.4) + 'px');
+  lastSig = -1;
+  base = document.createElement('canvas'); base.width = led.width; base.height = led.height;
+  const b = base.getContext('2d'); b.fillStyle = '#050607'; b.fillRect(0, 0, base.width, base.height); b.fillStyle = '#16191E';
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { b.beginPath(); b.arc((x + .5) * pitch, (y + .5) * pitch, pitch * .36, 0, 7); b.fill(); }
+}
+let lastSig = -1;
+function present() {
+  let sig = 0; for (let i = 0; i < FB.length; i++) sig = (sig * 31 + FB[i]) | 0;
+  if (sig === lastSig) return;                            // იგივე სურათია: თავიდან არ ვხატავთ
+  lastSig = sig;
+  G.clearRect(0, 0, glow.width, glow.height);
+  const r = pitch * .4;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 3;
+    if (!(FB[i] | FB[i + 1] | FB[i + 2])) continue;
+    G.fillStyle = `rgb(${FB[i]},${FB[i + 1]},${FB[i + 2]})`;
+    G.beginPath(); G.arc((x + .5) * pitch, (y + .5) * pitch, r, 0, 7); G.fill();
+  }
+  L.drawImage(base, 0, 0); L.drawImage(glow, 0, 0);       // მკვეთრი წერტილები; #glow ტილო კი CSS-ით ბუნდოვანია (ნათება)
+}
+const RGB = {};
+const rgb = h => RGB[h] || (RGB[h] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+function px(x, y, c) { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 3; FB[i] = c[0]; FB[i + 1] = c[1]; FB[i + 2] = c[2]; }
+function clear() { FB.fill(0); }
+function rect(x, y, w, h, col) { const c = rgb(col); for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) px(i, j, c); }
+function font(size, o) { return `${o.w || (o.num ? 700 : 400)} ${size}px ${o.num ? 'Barlow' : 'FiraGO'}`; }
+function text(s, x, y, size, color, o = {}) {
+  T.clearRect(0, 0, sc.width, sc.height);
+  T.font = font(size, o); T.textAlign = o.a || 'left'; T.textBaseline = 'alphabetic'; T.fillStyle = '#fff';
+  const ox = W / 2;                                        // ტილო ორჯერ განიერია, რომ გამოსული ტექსტიც დაიხატოს (მოძრავი სტრიქონი)
+  T.fillText(s, x + ox, y);
+  const d = T.getImageData(0, 0, sc.width, sc.height).data, c = rgb(color), th = o.th || (o.num ? 120 : 110);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (d[(j * sc.width + i + ox) * 4 + 3] >= th) px(i, j, c);
+}
+function measure(s, size, o = {}) { T.font = font(size, o); return T.measureText(s).width; }
+
+// ── ეკრანები ──
+function drawScore(s, golden) {
+  clear();
+  const srv = curServer(s);
+  for (const t of [0, 1]) {
+    const y0 = t ? 33 : 1, col = t ? COL.b : COL.g;
+    rect(0, y0, 2, 30, col);
+    text(NAMES[t][0], 5, y0 + 12, 12, COL.w);
+    text(NAMES[t][1], 5, y0 + 27, 12, COL.w);
+    if (!s.done && srv === t) { rect(51, y0 + 5, 3, 3, COL.srv); rect(50, y0 + 6, 5, 1, COL.srv); rect(52, y0 + 4, 1, 5, COL.srv); }
+    let x = 63;
+    for (const st of s.sets) { text(String(st[t]), x, y0 + 21, 14, COL.dim, { num: 1, w: 600, th: 150 }); x += 8; }
+    if (s.sets.length) { rect(x, y0 + 7, 1, 16, '#3A4350'); x += 3; }
+    text(String(s.games[t]), x, y0 + 23, 17, COL.w, { num: 1, w: 700 });
+    const v = s.tb ? String(s.pts[t]) : PT[s.pts[t]];
+    text(v, 127, y0 + 26, 27, golden ? COL.gold : col, { num: 1, a: 'right', w: 700 });
+  }
+  rect(4, 31, 124, 1, '#3A4350');
+}
+function drawEvent(e, tick) {
+  clear();
+  const col = e.t === 1 ? COL.b : COL.g;
+  if (e.kind === 'gold') {
+    const on = Math.floor(tick / 22) % 2 === 0;
+    text('ოქროს ქულა!', 64, 24, 15, on ? COL.gold : '#8A6C14', { a: 'center' });
+    text('40 : 40', 64, 57, 25, COL.w, { num: 1, a: 'center', w: 700 });
+    rect(10, 34, 108, 1, '#6B5714');
+  } else if (e.kind === 'match') {
+    text('მატჩი მოიგეს', 64, 15, 13, COL.gold, { a: 'center' });
+    text(NAMES[e.t][0] + ' / ' + NAMES[e.t][1], 64, 37, 14, col, { a: 'center' });
+    text(e.sets.map(x => x[0] + ':' + x[1]).join('   '), 64, 60, 17, COL.w, { num: 1, a: 'center', w: 600, th: 140 });
+    const rnd = mulberry(Math.floor(tick / 3));                // კონფეტი
+    for (let i = 0; i < 26; i++) rect(Math.floor(rnd() * W), Math.floor(rnd() * H), 1, 1, ['#C8F53A', '#5B93FF', '#FFD23F', '#FF5A3D', '#fff'][i % 5]);
+  } else {
+    const word = { game: 'გეიმი', set: 'სეტი', tb: 'თაი-ბრეიკი!' }[e.kind];
+    if (e.kind === 'tb') {
+      text('თაი-ბრეიკი!', 64, 24, 15, COL.gold, { a: 'center' });
+      text('6 : 6', 64, 57, 25, COL.w, { num: 1, a: 'center', w: 700 });
+    } else {
+      text(word + ' · ' + TEAM[e.t], 64, 14, 12, col, { a: 'center' });
+      text(e.g[0] + ' : ' + e.g[1], 64, 42, 25, COL.w, { num: 1, a: 'center', w: 700 });
+      if (e.swap) { const on = Math.floor(tick / 18) % 2 === 0; text('მხარეები გაცვალეთ', 64, 60, 11, on ? COL.gold : '#7A6318', { a: 'center' }); }
+    }
+  }
+}
+function drawClub(tick) {
+  clear();
+  rect(4, 8, 40, 40, COL.g);
+  text('კ', 24, 38, 32, '#0C1200', { a: 'center', w: 700 });
+  text('კორტი', 51, 24, 17, COL.w, { w: 700 });
+  const d = new Date(), hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0');
+  text(hh + (Math.floor(tick / 30) % 2 ? ' ' : ':') + mm, 51, 47, 22, COL.g, { num: 1, w: 700 });
+  text('თავისუფალია 22:00-მდე', 64, 62, 11, COL.dim, { a: 'center' });
+}
+const AD = 'თავისუფალი კორტი 21:00-ზე · დაჯავშნე ბარში ან ტელეფონით ·  ცივი ლიმონათი 4 ₾  · ';
+function drawAd(tick) {
+  clear();
+  text('კლუბის ამბები', 64, 13, 12, COL.g, { a: 'center' });
+  rect(10, 18, 108, 1, '#3A4350');
+  const w = measure(AD, 16), off = Math.floor((tick * 0.9) % w);
+  text(AD + AD, -off, 41, 16, COL.w);
+  text('კლიპები: QR კორტთან', 64, 60, 11, COL.b, { a: 'center' });
+}
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ── ანგარიშის ძრავა (იგივე, რაც სამაჯურის გვერდზე): ოქროს ქულა, 6 გეიმი, 6:6-ზე თაი-ბრეიკი, 2 მოგებული სეტი ──
+const PT = ['0', '15', '30', '40', 'A'];
+const fresh = () => ({ sets: [], games: [0, 0], pts: [0, 0], tb: false, server: 0, tbFirst: 0, done: false, winner: null });
+let S = fresh(); const hist = [];
+const setsWon = s => [0, 1].map(t => s.sets.filter(x => x[t] > x[1 - t]).length);
+function curServer(s) { if (!s.tb) return s.server; const n = s.pts[0] + s.pts[1]; return (s.tbFirst + Math.floor((n + 1) / 2)) % 2; }
+function point(t) {
+  if (S.done) return null;
+  hist.push(JSON.parse(JSON.stringify(S)));
+  const s = S, o = 1 - t, srv = curServer(s), ev = { t, kind: 'pt', say: [] };
+  let game = false;
+  if (s.tb) { s.pts[t]++; if (s.pts[t] >= 7 && s.pts[t] - s.pts[o] >= 2) game = true; }
+  else if (s.pts[t] === 3) game = true; else s.pts[t]++;
+  if (!game) {
+    if (s.tb) ev.say = ['n' + Math.min(s.pts[srv], 12), 'n' + Math.min(s.pts[1 - srv], 12)];
+    else if (s.pts[0] === 3 && s.pts[1] === 3) { ev.kind = 'gold'; ev.say = ['gold']; }
+    else ev.say = ['p' + s.pts[srv] + s.pts[1 - srv]];
+    return ev;
+  }
+  s.games[t]++; const wasTb = s.tb; s.pts = [0, 0]; s.tb = false; s.server = 1 - s.server;
+  const g = s.games.slice(), tot = g[0] + g[1];
+  ev.g = g;
+  if ((g[t] >= 6 && g[t] - g[o] >= 2) || g[t] === 7 || wasTb) {
+    s.sets.push(g); s.games = [0, 0];
+    if (setsWon(s)[t] === 2) { s.done = true; s.winner = t; ev.kind = 'match'; ev.sets = s.sets; ev.say = ['match' + t]; return ev; }
+    ev.kind = 'set'; ev.say = ['set' + t, 'n' + g[0], 'n' + g[1]];
+  } else { ev.kind = 'game'; ev.say = ['game' + t, 'n' + g[0], 'n' + g[1]]; }
+  if (tot % 2) { ev.swap = true; ev.say.push('swap'); }
+  if (g[0] === 6 && g[1] === 6) { s.tb = true; s.tbFirst = s.server; ev.tbNext = true; ev.say.push('tb'); }
+  return ev;
+}
+
+// ── ხმა: იგივე ქართული ფრაზები ──
+const KEYS = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if (!(a === b && (a === 0 || a === 3))) KEYS.push('p' + a + b);
+for (let i = 0; i <= 12; i++) KEYS.push('n' + i);
+KEYS.push('gold', 'game0', 'game1', 'set0', 'set1', 'match0', 'match1', 'swap', 'tb', 'undo');
+let ac = null, buf = {}, ready = null, voices = [], soundOn = true;
+function audioInit() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = new AC();
+  const o = ac.createOscillator(), gn = ac.createGain(); gn.gain.value = 0; o.connect(gn).connect(ac.destination); o.start(); o.stop(ac.currentTime + .01);
+  ready = Promise.all(KEYS.map(k => fetch('../snd/' + k + '.mp3').then(r => r.arrayBuffer())
+    .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => { buf[k] = b; }).catch(() => {})));
+}
+function say(keys) {
+  voices.forEach(v => { try { v.stop(); } catch (e) {} }); voices = [];
+  if (!soundOn || !ac || !keys) return 0;
+  let t = ac.currentTime + .05, total = 0;
+  for (const k of keys) { const b = buf[k]; if (!b) continue; const src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(t); voices.push(src); t += b.duration + .08; total += b.duration + .08; }
+  return total;
+}
+
+// ── რა ჩანს ახლა ──
+let mode = 'live', event = null, eventUntil = 0, tick = 0, goldenNow = false;
+const DEMO = {
+  gold: { kind: 'gold', t: 0 },
+  game: { kind: 'game', t: 1, g: [3, 4], swap: true },
+  match: { kind: 'match', t: 0, sets: [[6, 4], [3, 6], [7, 5]] },
+};
+let lastT = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (now - lastT < 33) return;                           // 30 კადრი წამში საკმარისია
+  lastT = now; tick++;
+  if (mode === 'live') {
+    if (event && (S.done || performance.now() < eventUntil)) drawEvent(event, tick);
+    else { event = null; drawScore(S, goldenNow); }
+  } else if (DEMO[mode]) drawEvent(DEMO[mode], tick);
+  else if (mode === 'club') drawClub(tick);
+  else drawAd(tick);
+  present();
+}
+function press(t) {
+  audioInit(); setMode('live');
+  if (S.done) { $('#hint').textContent = 'მატჩი დასრულდა. დააჭირე „თავიდან".'; return Promise.resolve(0); }
+  const ev = point(t);
+  goldenNow = ev.kind === 'gold';
+  if (ev.kind === 'gold') { event = ev; eventUntil = performance.now() + 1800; }
+  else if (ev.kind !== 'pt') { event = ev.tbNext && ev.kind === 'game' && !ev.swap ? { kind: 'tb' } : ev; eventUntil = performance.now() + (ev.kind === 'match' ? 1e9 : 3200); }
+  return ready ? ready.then(() => say(ev.say)) : Promise.resolve(say(ev.say));
+}
+function undo() { audioInit(); if (!hist.length) return; S = hist.pop(); event = null; goldenNow = S.pts[0] === 3 && S.pts[1] === 3 && !S.tb; setMode('live'); ready ? ready.then(() => say(['undo'])) : say(['undo']); }
+function setMode(m) {
+  mode = m; document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  $('#hint').textContent = {
+    live: 'დააჭირე სამაჯურის ღილაკებს: ტაბლო მაშინვე შეიცვლება.', gold: '40:40-ზე ციმციმებს, ყველამ რომ იცოდეს: შემდეგი ქულა წყვეტს გეიმს.',
+    game: 'გეიმის მერე ანგარიში და, საჭიროებისას, „მხარეები გაცვალეთ".', match: 'მატჩის ბოლოს: გამარჯვებულები და ყველა სეტი. შედეგი საიტზე თვითონ ჩაიწერება.',
+    club: 'როცა კორტზე არავინ თამაშობს: ლოგო, საათი და როდემდეა თავისუფალი.', ad: 'შესვენებისას კლუბის რეკლამა ან სიახლე. ტექსტს კლუბი საიტიდან ცვლის.'
+  }[m];
+}
+document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => { stopAuto(); setMode(b.dataset.m); }));
+document.querySelectorAll('.key[data-t]').forEach(b => b.addEventListener('click', () => { stopAuto(); press(Number(b.dataset.t)); }));
+$('#undo').addEventListener('click', () => { stopAuto(); undo(); });
+$('#reset').addEventListener('click', () => { stopAuto(); S = fresh(); hist.length = 0; event = null; goldenNow = false; setMode('live'); });
+$('#snd').addEventListener('click', e => { soundOn = !soundOn; e.target.classList.toggle('on', soundOn); e.target.textContent = soundOn ? 'ხმა ჩართულია' : 'ხმა გამორთულია'; if (soundOn) audioInit(); else say([]); });
+let autoT = null;
+function stopAuto() { clearTimeout(autoT); autoT = null; $('#auto').classList.remove('on'); $('#auto').textContent = '▶ ავტომატური დემო'; }
+function step() {
+  if (S.done) { stopAuto(); return; }
+  const t = Math.random() < .55 ? 0 : 1, k = document.querySelector('.key.k' + t);
+  k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 140);
+  press(t).then(d => { if (autoT !== null) autoT = setTimeout(step, Math.max(1200, (d || 0) * 1000 + 700)); });
+}
+$('#auto').addEventListener('click', e => {
+  if (autoT !== null) return stopAuto();
+  audioInit(); e.target.classList.add('on'); e.target.textContent = '■ გაჩერება';
+  if (S.done) { S = fresh(); hist.length = 0; event = null; }
+  autoT = 0; (ready || Promise.resolve()).then(step);
+});
+const KEYMAP = { '1': 0, ArrowUp: 0, PageUp: 0, ArrowLeft: 0, '2': 1, ArrowDown: 1, PageDown: 1, ArrowRight: 1, Backspace: 'u', Delete: 'u', Escape: 'u' };
+document.addEventListener('keydown', e => { const k = KEYMAP[e.key]; if (k === undefined) return; e.preventDefault(); stopAuto(); k === 'u' ? undo() : press(k); });
+// სადემონსტრაციო საწყისი ანგარიში, რომ ცარიელი არ იყოს: 6:4, 3:2, 30:15
+(function seed() { const seq = [0,0,0,0, 1,1,1,1, 0,0,0,0, 1,0,1,0,1,1, 0,0,0,0, 1,1,1,1, 0,1,0,0,0, 1,1,1,1, 0,0,0,0, 0,0,0,0, 1,1,1,1, 0,0,1,1,1,1, 0,0,0,0, 1,1,1,1, 0,0,1];
+  for (const t of seq) point(t); hist.length = 0; })();
+window.__led = { get S() { return S; }, setMode };
+Promise.all(['700 12px FiraGO', '600 12px FiraGO', '800 12px FiraGO', '700 12px Barlow'].map(f => document.fonts.load(f))).catch(() => {}).then(() => {
+  sizeLed(); addEventListener('resize', () => sizeLed()); requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
