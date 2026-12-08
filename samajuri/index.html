@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080B10">
+<title>ანგარიში სამაჯურით · კორტი</title>
+<meta name="description" content="როგორ მუშაობს პადელის ანგარიში სამაჯურით: ღილაკი ხელზე, ეკრანი კორტზე, ხმა ქართულად.">
+<style>
+@font-face{font-family:FiraGO;font-weight:400;font-display:swap;src:url(fonts/FiraGO-Regular.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:600;font-display:swap;src:url(fonts/FiraGO-SemiBold.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:700;font-display:swap;src:url(fonts/FiraGO-Bold.woff2) format("woff2")}
+@font-face{font-family:FiraGO;font-weight:800;font-display:swap;src:url(fonts/FiraGO-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format("truetype")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype")}
+:root{
+  --bg:#080B10; --s1:#10151C; --s2:#171E27; --s3:#212A35; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#F3F5F8; --mute:#97A3B2; --faint:#5E6A79;
+  --g:#C8F53A; --g-ink:#0C1200; --b:#5B93FF; --b-ink:#06122B; --live:#FF5A3D;
+  --font:FiraGO,"Noto Sans Georgian","Segoe UI",system-ui,sans-serif; --num:Barlow,FiraGO,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,rgba(91,147,255,.10),transparent 60%),radial-gradient(900px 500px at 0% 10%,rgba(200,245,58,.06),transparent 60%),var(--bg);
+  color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--mute)}
+.logo{width:30px;height:30px;border-radius:10px;background:var(--g);color:var(--g-ink);display:grid;place-items:center;font-weight:800;font-size:17px}
+.top h1{font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:800;margin:18px 0 8px;letter-spacing:-.01em}
+.top p{color:var(--mute);max-width:640px}
+.stage{display:grid;gap:18px;margin-top:22px}
+@media (min-width:980px){.stage{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.phone-col{grid-row:1 / span 2;grid-column:2}}
+.cap{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 8px 4px}
+
+/* ── კორტის მინა და ეკრანი ── */
+.wall{position:relative;border-radius:26px;overflow:hidden;padding:22px 16px 56px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#0E1621 0%,#0B121B 70%,#0A1A33 100%)}
+.wall::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.045) 30% 34%,transparent 34% 60%,rgba(255,255,255,.03) 60% 62%,transparent 62%),
+  repeating-linear-gradient(90deg,transparent 0 24.6%,rgba(255,255,255,.07) 24.6% 25%);pointer-events:none}
+.wall::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:48px;background:linear-gradient(180deg,#1B4FB8,#163F94);
+  transform:perspective(300px) rotateX(38deg);transform-origin:bottom;border-top:2px solid rgba(255,255,255,.55)}
+.tv{position:relative;z-index:1;margin:0 auto;max-width:720px;background:#05070A;border-radius:16px;padding:12px;
+  box-shadow:0 0 0 2px #1B222B,0 0 0 9px #0B0E12,0 24px 60px rgba(0,0,0,.6)}
+.tv-top{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);padding:2px 4px 10px}
+.tv-top .live{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:700;background:rgba(255,90,61,.16);padding:3px 9px;border-radius:999px}
+.tv-top .live i{width:7px;height:7px;border-radius:50%;background:var(--live);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.tv-top .sp{flex:1}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:6px 16px minmax(0,1fr) auto auto;align-items:center;gap:10px;background:#0D1218;border-radius:10px;padding:8px 8px 8px 0;min-height:56px}
+.row .bar{align-self:stretch;border-radius:0 4px 4px 0}
+.row.g .bar{background:var(--g)} .row.b .bar{background:var(--b)}
+.srv{width:12px;height:12px;border-radius:50%;background:#E6F45A;box-shadow:0 0 10px rgba(230,244,90,.7);opacity:0;transition:opacity .25s}
+.row.serving .srv{opacity:1}
+.nm{font-weight:700;font-size:clamp(14px,2.4vw,20px);line-height:1.2;overflow-wrap:anywhere}
+@media (max-width:520px){.row{gap:8px}.nm{font-size:14px}}
+.sets{display:flex;gap:4px}
+.sets em{font-style:normal;font-family:var(--num);font-weight:700;font-size:clamp(20px,3.6vw,30px);width:clamp(24px,4vw,36px);text-align:center;color:#C9D1DB}
+.sets em.cur{color:#fff}
+.sets em.won{color:var(--mute)}
+.sets em:empty{display:none}
+.pt{font-family:var(--num);font-weight:700;font-size:clamp(28px,5.4vw,44px);min-width:clamp(56px,9vw,80px);text-align:center;border-radius:8px;padding:0 8px;line-height:1.25}
+.row.g .pt{background:var(--g);color:var(--g-ink)} .row.b .pt{background:var(--b);color:var(--b-ink)}
+.pt.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.tv-msg{margin-top:8px;min-height:34px;padding:5px 10px;line-height:1.3;text-align:center;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(13px,2.2vw,15px);color:#fff;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transition:background .3s}
+.tv-msg.hot{background:linear-gradient(90deg,transparent,rgba(200,245,58,.22),transparent)}
+.tv-msg.hotb{background:linear-gradient(90deg,transparent,rgba(91,147,255,.28),transparent)}
+.wall .cap2{position:absolute;z-index:2;left:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.75);font-weight:600}
+
+/* ── სამაჯური ── */
+.bandcard{border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--s1),#0C1117);padding:22px 0 18px;overflow:hidden}
+.band{position:relative;display:flex;align-items:center;justify-content:center;height:150px}
+.strap{position:absolute;top:50%;height:58px;transform:translateY(-50%);width:50%;
+  background:linear-gradient(180deg,#2A323C 0%,#1A2027 45%,#12171C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 6px rgba(0,0,0,.5)}
+.strap.l{left:0;border-radius:0 12px 12px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+.strap.r{right:0;border-radius:12px 0 0 12px;-webkit-mask:linear-gradient(270deg,transparent,#000 22%);mask:linear-gradient(270deg,transparent,#000 22%);
+  background-image:radial-gradient(circle,#0A0D10 0 4px,transparent 4.5px),linear-gradient(180deg,#2A323C 0%,#1A2027 45%,#12171C 100%);background-size:26px 100%,auto;background-position:center;background-repeat:repeat-x,no-repeat}
+.module{position:relative;z-index:1;display:flex;align-items:center;gap:16px;padding:18px 20px 16px;border-radius:30px;
+  background:linear-gradient(160deg,#3A434F 0%,#232A33 40%,#151A20 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 8px rgba(0,0,0,.55),0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.6)}
+.led{position:absolute;top:8px;left:50%;width:22px;height:4px;margin-left:-11px;border-radius:4px;background:#2B333D;transition:background .15s,box-shadow .15s}
+.led.on0{background:var(--g);box-shadow:0 0 12px var(--g)} .led.on1{background:var(--b);box-shadow:0 0 12px var(--b)} .led.onu{background:#fff;box-shadow:0 0 10px #fff}
+.key{border:0;border-radius:50%;display:grid;place-items:center;font-family:var(--num);font-weight:700;transition:transform .08s,box-shadow .08s}
+.key.k0,.key.k1{width:74px;height:74px;font-size:30px}
+.key.k0{color:var(--g-ink);background:radial-gradient(circle at 35% 30%,#E9FF9A 0%,#C8F53A 45%,#93B81F 100%);
+  box-shadow:0 5px 0 #5E7710,0 9px 18px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.6)}
+.key.k1{color:#fff;background:radial-gradient(circle at 35% 30%,#A9C6FF 0%,#5B93FF 45%,#2F5FC4 100%);
+  box-shadow:0 5px 0 #1F3F86,0 9px 18px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.5)}
+.key.u{width:42px;height:42px;font-size:20px;color:#D5DCE4;background:radial-gradient(circle at 35% 30%,#5A6573,#323A45 60%,#232931);
+  box-shadow:0 4px 0 #14181D,0 7px 14px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.25)}
+.key.k0:active,.key.k0.down{transform:translateY(4px);box-shadow:0 1px 0 #5E7710,0 3px 8px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.6)}
+.key.k1:active,.key.k1.down{transform:translateY(4px);box-shadow:0 1px 0 #1F3F86,0 3px 8px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.5)}
+.key.u:active,.key.u.down{transform:translateY(3px);box-shadow:0 1px 0 #14181D,0 3px 6px rgba(0,0,0,.5)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);padding:4px 16px 0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 14px 0}
+.ctrl button{border:1px solid var(--line2);background:var(--s2);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600}
+.ctrl button.on{background:var(--g);color:var(--g-ink);border-color:transparent}
+
+/* ── ტელეფონი ── */
+.phone{width:300px;max-width:100%;margin:0 auto;border-radius:48px;padding:11px;background:#0B0E12;
+  box-shadow:0 0 0 2px #2A313A,0 30px 70px rgba(0,0,0,.6)}
+.screen{position:relative;border-radius:38px;overflow:hidden;background:var(--bg);height:610px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:10px}
+.island{position:absolute;top:9px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000}
+.sbar{display:flex;justify-content:space-between;font-size:12px;font-weight:700;padding:3px 10px 6px}
+.ph-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.ph-h .logo{width:24px;height:24px;border-radius:8px;font-size:14px}
+.ph-h .lv{margin-left:auto;font-size:11px;color:#fff;background:rgba(255,90,61,.18);border-radius:999px;padding:2px 8px;display:flex;align-items:center;gap:5px}
+.ph-h .lv i{width:6px;height:6px;border-radius:50%;background:var(--live);animation:blink 1.6s infinite}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.mrow{display:grid;grid-template-columns:4px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:4px 0}
+.mrow .bar{height:22px;border-radius:3px}
+.mrow .n{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .s{font-family:var(--num);font-weight:700;font-size:18px;color:var(--mute);letter-spacing:.12em}
+.mrow .p{font-family:var(--num);font-weight:700;font-size:18px;min-width:30px;text-align:center;border-radius:6px}
+.mrow.g .p{background:var(--g);color:var(--g-ink)} .mrow.b .p{background:var(--b);color:var(--b-ink)}
+.h3{font-size:12px;font-weight:700;color:var(--mute);margin:2px 2px -2px}
+.st{display:grid;grid-template-columns:28px 1fr 28px;align-items:center;gap:6px;font-size:11.5px;color:var(--mute);text-align:center;padding:3px 0}
+.st b{font-family:var(--num);font-size:16px;color:var(--text)}
+.st .bb{grid-column:1/-1;display:flex;height:4px;border-radius:4px;overflow:hidden;background:var(--s3);margin-top:2px}
+.st .bb i:first-child{background:var(--g)} .st .bb i:last-child{background:var(--b)}
+.log{display:flex;flex-direction:column;gap:6px;overflow:hidden;flex:1;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.li{display:grid;grid-template-columns:46px 1fr auto;gap:9px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:6px}
+.li .th{height:34px;border-radius:9px;display:grid;place-items:center;font-size:11px;color:#fff;background:linear-gradient(135deg,#1C4DB0,#0F2B66)}
+.li .th::before{content:"▶"}
+.li .tx{font-size:12px;line-height:1.3}
+.li .tx b{font-family:var(--num);font-size:15px;margin-right:4px}
+.li .tm{font-size:11px;color:var(--faint)}
+.li.new{animation:slide .35s ease}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}}
+.empty{font-size:12px;color:var(--faint);text-align:center;padding:16px 6px}
+
+/* ── როგორ მუშაობს ── */
+.how{margin-top:34px}
+.how h2{font-size:24px;font-weight:800;margin:0 0 14px}
+.steps{display:grid;gap:12px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:16px}
+.step .k{width:30px;height:30px;border-radius:10px;background:var(--s3);display:grid;place-items:center;font-family:var(--num);font-weight:700;color:var(--g);margin-bottom:10px}
+.step h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.step p{font-size:14px;color:var(--mute)}
+.foot{margin-top:26px;font-size:13px;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo">კ</span>კორტი</div>
+    <h1>ანგარიში სამაჯურით</h1>
+    <p>ერთ მოთამაშეს ხელზე სამაჯური უკეთია. ქულის მერე ცერით აჭერს: მწვანეს ან ლურჯს. ეკრანი და ტელეფონი მაშინვე იცვლება, ხმა ქართულად ამბობს ანგარიშს. სცადე: დააჭირე ღილაკებს.</p>
+  </header>
+
+  <main class="stage">
+    <section aria-label="ეკრანი კორტზე">
+      <div class="cap">ეკრანი კორტის მინაზე</div>
+      <div class="wall">
+        <div class="tv">
+          <div class="tv-top"><span class="live"><i></i>ცოცხლად</span><span>კორტი 1</span><span class="sp"></span><span class="num" id="clock">0:00</span></div>
+          <div class="rows">
+            <div class="row g" id="r0"><i class="bar"></i><i class="srv"></i><b class="nm">გიორგი ბ. / სანდრო გ.</b><span class="sets num"></span><span class="pt">0</span></div>
+            <div class="row b" id="r1"><i class="bar"></i><i class="srv"></i><b class="nm">ნიკა კ. / ნინო გ.</b><span class="sets num"></span><span class="pt">0</span></div>
+          </div>
+          <div class="tv-msg" id="msg" aria-live="polite">დააჭირე სამაჯურს</div>
+        </div>
+        <span class="cap2">ტელევიზორი ან ტაბლეტი · ორივე მხრიდან ჩანს</span>
+      </div>
+    </section>
+
+    <section aria-label="სამაჯური">
+      <div class="cap">სამაჯური ხელზე</div>
+      <div class="bandcard">
+        <div class="band">
+          <div class="strap l"></div><div class="strap r"></div>
+          <div class="module">
+            <i class="led" id="led"></i>
+            <button class="key k0" data-t="0" aria-label="ქულა მწვანეებს">1</button>
+            <button class="key u" id="undo" aria-label="ბოლო ქულის გაუქმება">↶</button>
+            <button class="key k1" data-t="1" aria-label="ქულა ლურჯებს">2</button>
+          </div>
+        </div>
+        <div class="legend"><span><i style="background:var(--g)"></i>მწვანეებმა მოიგეს</span><span><i style="background:var(--b)"></i>ლურჯებმა მოიგეს</span><span>↶ შეცდომის გაუქმება</span></div>
+        <div class="ctrl">
+          <button id="auto">▶ ავტომატური დემო</button>
+          <button id="snd" class="on">ხმა ჩართულია</button>
+          <button id="mode">ოქროს ქულა</button>
+          <button id="reset">თავიდან</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone-col" aria-label="მოთამაშის ტელეფონი">
+      <div class="cap">მოთამაშის ტელეფონი (QR-ით)</div>
+      <div class="phone"><div class="screen">
+        <i class="island"></i>
+        <div class="sbar num"><span>9:41</span><span>5G ▮▮▮</span></div>
+        <div class="ph-h"><span class="logo">კ</span>კორტი 1<span class="lv"><i></i>ცოცხლად</span></div>
+        <div class="card">
+          <div class="mrow g"><i class="bar" style="background:var(--g)"></i><span class="n">გიორგი ბ. / სანდრო გ.</span><span class="s" id="ps0"></span><span class="p" id="pp0">0</span></div>
+          <div class="mrow b"><i class="bar" style="background:var(--b)"></i><span class="n">ნიკა კ. / ნინო გ.</span><span class="s" id="ps1"></span><span class="p" id="pp1">0</span></div>
+        </div>
+        <div class="h3">ქულების სტატისტიკა</div>
+        <div class="card" id="stats"></div>
+        <div class="h3">ბოლო ქულები · თითო ქულა = კლიპი</div>
+        <div class="log" id="log"><div class="empty">ჯერ ქულა არ არის. დააჭირე სამაჯურს.</div></div>
+      </div></div>
+    </section>
+  </main>
+
+  <section class="how">
+    <h2>როგორ მუშაობს</h2>
+    <div class="steps">
+      <div class="step"><div class="k">1</div><h3>სამაჯურს ერთი იკეთებს</h3><p>კორტთან კიდია. ოთხივეს არ სჭირდება, საკმარისია ერთი მოთამაშე.</p></div>
+      <div class="step"><div class="k">2</div><h3>ქულის მერე ერთი დაჭერა</h3><p>ადგილზე დაბრუნებისას, ცერით. მწვანე ან ლურჯი, ვინც მოიგო. სიარული არ სჭირდება.</p></div>
+      <div class="step"><div class="k">3</div><h3>დანარჩენს თვითონ ითვლის</h3><p>15, 30, 40, ოქროს ქულა, გეიმი, სეტი, თაი-ბრეიკი, მიწოდება და მხარეების გაცვლა. ხმა ყველაფერს ამბობს.</p></div>
+      <div class="step"><div class="k">4</div><h3>მატჩის მერე ყველაფერი საიტზეა</h3><p>შედეგი და რეიტინგი თვითონ ჩაიწერება. ქულების სტატისტიკა და თითო ქულის კლიპი ტელეფონში.</p></div>
+    </div>
+    <p class="foot">ეს მაკეტია: სამაჯური ჯერ არ არის აწყობილი, სახელები მოგონილია, ხმა ხელოვნურია.</p>
+  </section>
+</div>
+
+<script>
+'use strict';
+// ── ანგარიშის ძრავა: პადელი, 3 სეტი, 6 გეიმი, 6:6-ზე თაი-ბრეიკი 7-მდე; ოქროს ქულა ან უპირატესობა ──
+const PT = ['0', '15', '30', '40', 'A'];
+const NAME = ['მწვანეები', 'ლურჯები'];
+let golden = true;
+function fresh() {
+  return { sets: [], games: [0, 0], pts: [0, 0], tb: false, server: 0, tbFirst: 0, done: false, winner: null,
+           won: [0, 0], log: [], clock: 0, srvPts: [0, 0], srvWon: [0, 0], streak: [0, 0], best: [0, 0], last: null };
+}
+let S = fresh();
+const hist = [];
+const clone = o => JSON.parse(JSON.stringify(o));
+const setsWon = s => [0, 1].map(t => s.sets.filter(x => x[t] > x[1 - t]).length);
+function curServer(s) {                      // თაი-ბრეიკში: პირველი ქულა ერთი, მერე ყოველ 2 ქულაში იცვლება
+  if (!s.tb) return s.server;
+  const n = s.pts[0] + s.pts[1];
+  return (s.tbFirst + Math.floor((n + 1) / 2)) % 2;
+}
+function point(t) {
+  if (S.done) return null;
+  hist.push(clone(S));
+  const s = S, o = 1 - t, srv = curServer(s), ev = { t, say: [], msg: '', hot: t };
+  s.clock += 9 + Math.round(Math.random() * 22);
+  s.srvPts[srv]++; if (srv === t) s.srvWon[srv]++;
+  s.won[t]++; s.streak[t]++; s.streak[o] = 0; s.best[t] = Math.max(s.best[t], s.streak[t]);
+  let game = false;
+  if (s.tb) {
+    s.pts[t]++;
+    if (s.pts[t] >= 7 && s.pts[t] - s.pts[o] >= 2) game = true;
+  } else if (golden) {
+    if (s.pts[t] === 3) game = true; else s.pts[t]++;
+  } else {
+    if (s.pts[t] === 4 || (s.pts[t] === 3 && s.pts[o] < 3)) game = true;
+    else if (s.pts[o] === 4) s.pts[o] = 3;
+    else s.pts[t]++;
+  }
+  let label = null;
+  if (!game) {
+    if (s.tb) { label = `თაი-ბრეიკი ${s.pts[srv]}–${s.pts[1 - srv]}`; ev.say = ['n' + Math.min(s.pts[srv], 12), 'n' + Math.min(s.pts[1 - srv], 12)]; ev.msg = `თაი-ბრეიკი · ${s.pts[srv]} – ${s.pts[1 - srv]}`;
+      if ((s.pts[0] + s.pts[1]) % 6 === 0) { ev.say.push('swap'); ev.msg += ' · მხარეები გაცვალეთ'; } }
+    else if (s.pts[0] === 3 && s.pts[1] === 3) { ev.say = [golden ? 'gold' : 'deuce']; ev.msg = golden ? 'ოქროს ქულა!' : 'თანაბარი'; ev.hot = -1; }
+    else if (s.pts[t] === 4) { ev.say = ['adv' + t]; ev.msg = 'უპირატესობა · ' + NAME[t]; }
+    else { ev.say = ['p' + s.pts[srv] + s.pts[1 - srv]]; ev.msg = `${PT[s.pts[srv]]} – ${PT[s.pts[1 - srv]]}`; }
+  } else {
+    s.games[t]++;
+    const wasTb = s.tb;
+    s.pts = [0, 0]; s.tb = false;
+    s.server = 1 - s.server;
+    const g = s.games.slice(), tot = g[0] + g[1];
+    const setOver = (g[t] >= 6 && g[t] - g[o] >= 2) || g[t] === 7 || wasTb;
+    if (setOver) {
+      s.sets.push(g); s.games = [0, 0];
+      const sw = setsWon(s);
+      label = sw[t] === 2 ? 'მატჩი!' : `სეტი ${g[0]}:${g[1]}`;
+      if (sw[t] === 2) { s.done = true; s.winner = t; ev.say = ['match' + t]; ev.msg = 'მატჩი! მოიგეს ' + NAME[t] + 'მა'; }
+      else { ev.say = ['set' + t, 'n' + g[0], 'n' + g[1]]; ev.msg = `სეტი · ${NAME[t]} · ${g[0]}:${g[1]}`;
+        if (tot % 2) { ev.say.push('swap'); ev.msg += ' · მხარეები გაცვალეთ'; } }
+    } else {
+      label = `გეიმი ${g[0]}:${g[1]}`;
+      ev.say = ['game' + t, 'n' + g[0], 'n' + g[1]]; ev.msg = `გეიმი · ${NAME[t]} · ${g[0]}:${g[1]}`;
+      if (tot % 2) { ev.say.push('swap'); ev.msg += ' · მხარეები გაცვალეთ'; }
+      if (g[0] === 6 && g[1] === 6) { s.tb = true; s.tbFirst = s.server; ev.say.push('tb'); ev.msg = 'თაი-ბრეიკი! · 6:6'; }
+    }
+  }
+  s.log.unshift({ t, label: label || scoreText(s, srv), at: s.clock });
+  s.last = t;
+  return ev;
+}
+function scoreText(s, srv) {                 // ქულის მერე, მიმწოდებლის ანგარიში პირველი
+  if (s.tb) return `${s.pts[srv]}–${s.pts[1 - srv]}`;
+  return `${PT[s.pts[srv]]}–${PT[s.pts[1 - srv]]}`;
+}
+
+// ── ხმა (წინასწარ ჩაწერილი ქართული ფრაზები, Web Audio — iPhone-ზეც მუშაობს) ──
+const KEYS = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if (!(a === b && (a === 0 || a === 3))) KEYS.push('p' + a + b);
+for (let i = 0; i <= 12; i++) KEYS.push('n' + i);
+KEYS.push('gold', 'deuce', 'adv0', 'adv1', 'game0', 'game1', 'set0', 'set1', 'match0', 'match1', 'swap', 'tb', 'undo');
+let ac = null, buf = {}, ready = null, voices = [], soundOn = true;
+function audioInit() {
+  if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = new AC();
+  const o = ac.createOscillator(), gn = ac.createGain(); gn.gain.value = 0; o.connect(gn).connect(ac.destination); o.start(); o.stop(ac.currentTime + .01);
+  ready = Promise.all(KEYS.map(k => fetch('snd/' + k + '.mp3').then(r => r.arrayBuffer())
+    .then(a => new Promise((res, rej) => ac.decodeAudioData(a, res, rej))).then(b => { buf[k] = b; }).catch(() => {})));
+}
+function say(keys) {
+  voices.forEach(v => { try { v.stop(); } catch (e) {} }); voices = [];
+  if (!soundOn || !ac || !keys || !keys.length) return 0;
+  let t = ac.currentTime + .05, total = 0;
+  for (const k of keys) {
+    const b = buf[k]; if (!b) continue;
+    const src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(t);
+    voices.push(src); t += b.duration + .08; total += b.duration + .08;
+  }
+  return total;
+}
+
+// ── ეკრანზე გამოტანა ──
+const $ = s => document.querySelector(s);
+const mmss = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+function render(ev) {
+  const s = S, srv = curServer(s);
+  for (const t of [0, 1]) {
+    const r = $('#r' + t);
+    r.classList.toggle('serving', !s.done && srv === t);
+    const sets = s.sets.map(x => `<em class="won">${x[t]}</em>`).join('') + (s.done ? '' : `<em class="cur">${s.games[t]}</em>`);
+    r.querySelector('.sets').innerHTML = sets;
+    const pt = r.querySelector('.pt');
+    const v = s.done ? (s.winner === t ? '✓' : '') : s.tb ? String(s.pts[t]) : PT[s.pts[t]];
+    if (pt.textContent !== v) { pt.textContent = v; pt.classList.remove('pop'); void pt.offsetWidth; pt.classList.add('pop'); }
+    $('#ps' + t).textContent = s.sets.map(x => x[t]).concat(s.done ? [] : [s.games[t]]).join(' ');
+    $('#pp' + t).textContent = v || '–';
+  }
+  $('#clock').textContent = mmss(s.clock);
+  if (ev) {
+    const m = $('#msg'); m.textContent = ev.msg;
+    m.className = 'tv-msg ' + (ev.hot === 0 ? 'hot' : ev.hot === 1 ? 'hotb' : '');
+  } else if (!s.log.length) { $('#msg').textContent = 'დააჭირე სამაჯურს'; $('#msg').className = 'tv-msg'; }
+  const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+  const row = (lab, a, b, va, vb) => { return `<div class="st"><b class="num">${a}</b><span>${lab}</span><b class="num">${b}</b><span class="bb"><i style="flex:${va || .001}"></i><i style="flex:${vb || .001}"></i></span></div>`; };
+  $('#stats').innerHTML = row('მოგებული ქულები', s.won[0], s.won[1], s.won[0], s.won[1])
+    + row('მოგებული საკუთარ მიწოდებაზე', pct(s.srvWon[0], s.srvPts[0]) + '%', pct(s.srvWon[1], s.srvPts[1]) + '%', pct(s.srvWon[0], s.srvPts[0]), pct(s.srvWon[1], s.srvPts[1]))
+    + row('ზედიზედ მოგებული (მაქს.)', s.best[0], s.best[1], s.best[0], s.best[1]);
+  const L = s.log.slice(0, 6);
+  $('#log').innerHTML = L.length ? L.map((e, i) => `<div class="li${i === 0 && ev ? ' new' : ''}"><span class="th" style="${e.t ? '' : 'background:linear-gradient(135deg,#5E7A12,#2B3A06)'}"></span>
+      <span class="tx"><b>${e.label}</b>${NAME[e.t]}</span><span class="tm num">${mmss(e.at)}</span></div>`).join('')
+    : '<div class="empty">ჯერ ქულა არ არის. დააჭირე სამაჯურს.</div>';
+}
+function flash(cls) { const l = $('#led'); l.className = 'led ' + cls; clearTimeout(flash.t); flash.t = setTimeout(() => { l.className = 'led'; }, 380); }
+function press(t) {
+  audioInit();
+  if (navigator.vibrate) navigator.vibrate(18);
+  flash('on' + t);
+  if (S.done) { $('#msg').textContent = 'მატჩი დასრულდა · დააჭირე „თავიდან"'; return Promise.resolve(0); }
+  const ev = point(t); render(ev);
+  const go = () => say(ev.say);
+  return ready ? ready.then(go) : Promise.resolve(go());
+}
+function undo() {
+  audioInit(); flash('onu');
+  if (!hist.length) return;
+  S = hist.pop(); render({ msg: 'გაუქმდა · ' + (S.log[0] ? S.log[0].label : '0–0'), hot: -1 });
+  ready ? ready.then(() => say(['undo'])) : say(['undo']);
+}
+document.querySelectorAll('.key[data-t]').forEach(b => b.addEventListener('click', () => { stopAuto(); press(Number(b.dataset.t)); }));
+$('#undo').addEventListener('click', () => { stopAuto(); undo(); });
+$('#reset').addEventListener('click', () => { stopAuto(); S = fresh(); hist.length = 0; render(); });
+$('#snd').addEventListener('click', e => { soundOn = !soundOn; e.target.classList.toggle('on', soundOn); e.target.textContent = soundOn ? 'ხმა ჩართულია' : 'ხმა გამორთულია'; if (!soundOn) say([]); else audioInit(); });
+$('#mode').addEventListener('click', e => { golden = !golden; e.target.textContent = golden ? 'ოქროს ქულა' : 'უპირატესობით'; stopAuto(); S = fresh(); hist.length = 0; render({ msg: golden ? 'წესი: ოქროს ქულა (40:40-ზე ერთი გადამწყვეტი ქულა)' : 'წესი: უპირატესობით (2 ქულის სხვაობა)', hot: -1 }); });
+// ავტომატური დემო: შემთხვევითი ქულები, ხმის დასრულებას ელოდება
+let autoT = null;
+function stopAuto() { clearTimeout(autoT); autoT = null; $('#auto').classList.remove('on'); $('#auto').textContent = '▶ ავტომატური დემო'; }
+function step() {
+  if (S.done) { stopAuto(); return; }
+  const t = Math.random() < .54 ? 0 : 1;
+  const k = document.querySelector('.key.k' + t); k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 140);
+  press(t).then(d => { if (autoT !== null) autoT = setTimeout(step, Math.max(1100, (d || 0) * 1000 + 650)); });
+}
+$('#auto').addEventListener('click', e => {
+  if (autoT) return stopAuto();
+  audioInit(); e.target.classList.add('on'); e.target.textContent = '■ გაჩერება';
+  if (S.done) { S = fresh(); hist.length = 0; render(); }
+  autoT = 0; (ready || Promise.resolve()).then(step);
+});
+document.addEventListener('keydown', e => { if (e.key === '1') press(0); else if (e.key === '2') press(1); else if (e.key === 'Backspace') undo(); });
+window.__engine = { point: t => point(t), get S() { return S; }, reset: () => { S = fresh(); hist.length = 0; }, setGolden: v => { golden = v; } };
+render();
+</script>
+</body>
+</html>
